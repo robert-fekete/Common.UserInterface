@@ -22,22 +22,6 @@ namespace Common.UserInterface.Menus
         }
         #endregion
 
-        #region Is Menu Nested
-        public static readonly DependencyProperty IsMenuNestedProperty =
-                    DependencyProperty.RegisterAttached("IsMenuNested", typeof(bool),
-                    typeof(MenuDependencyProperties), new PropertyMetadata(false));
-
-        public static bool GetIsMenuNested(DependencyObject obj)
-        {
-            return (bool)obj.GetValue(IsMenuNestedProperty);
-        }
-
-        public static void SetIsMenuNested(DependencyObject obj, bool value)
-        {
-            obj.SetValue(IsMenuNestedProperty, value);
-        }
-        #endregion
-
         #region Content Background Color
         public static readonly DependencyProperty ContentBackgroundColorProperty =
                     DependencyProperty.RegisterAttached("ContentBackgroundColor", typeof(Brush),
