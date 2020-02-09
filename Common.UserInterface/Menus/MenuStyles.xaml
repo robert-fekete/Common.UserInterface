@@ -9,8 +9,8 @@
     </ResourceDictionary.MergedDictionaries>
 
     <SolidColorBrush x:Key="MainMenuItemBackground" Color="{StaticResource BaseColor1}"/>
-    <SolidColorBrush x:Key="MainMenuContentBackground" Color="{StaticResource BaseColor3}"/>
-    <SolidColorBrush x:Key="SubMenuItemBackground" Color="{StaticResource BaseColor3}"/>
+    <SolidColorBrush x:Key="MainMenuContentBackground" Color="{StaticResource BaseColor2}"/>
+    <SolidColorBrush x:Key="SubMenuItemBackground" Color="{StaticResource BaseColor2}"/>
     <SolidColorBrush x:Key="SubMenuContentBackground" Color="{StaticResource BaseColor4}"/>
     <SolidColorBrush x:Key="SelectionHighlight" Color="{StaticResource ThemeColor}"/>
     <SolidColorBrush x:Key="Foreground" Color="{StaticResource ForegroundColor}"/>
