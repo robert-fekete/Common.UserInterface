@@ -13,7 +13,7 @@
     <SolidColorBrush x:Key="ArrowBrush" Color="{StaticResource BaseColor5}"/>
     <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BaseColor5}"/>
     <SolidColorBrush x:Key="HighlightBrush" Color="{StaticResource ThemeColor}"/>
-    <SolidColorBrush x:Key="DropdownBackgroundBrush" Color="{StaticResource BaseColor4}"/>
+    <SolidColorBrush x:Key="DropdownBackgroundBrush" Color="{StaticResource BaseColor3}"/>
 
     <ControlTemplate x:Key="ComboBoxToggleButton"
                  TargetType="{x:Type ToggleButton}">
@@ -47,6 +47,7 @@
         <Setter Property="Background" Value="{StaticResource BackgroundBrush}" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="Margin" Value="10" />
+        <Setter Property="FontSize" Value="15"/>
         <Setter Property="IsEditable" Value="False" />
         <Setter Property="BorderThickness"  Value="0" />
         <Setter Property="OverridesDefaultStyle"  Value="true" />
@@ -69,7 +70,7 @@
                                           Content="{TemplateBinding SelectionBoxItem}"
                                           ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
                                           ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
-                                          Margin="6, 5, 0, 3"
+                                          Margin="6, 4, 0, 3"
                                           Focusable="False"
                                           VerticalAlignment="Stretch"
                                           HorizontalAlignment="Left">
@@ -121,16 +122,18 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ComboBoxItem}">
                     <Border x:Name="Border"
-                            Background="Transparent">
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            BorderThickness="3, 0, 0, 0"
+                            Margin="1">
                         <ContentPresenter x:Name="ContentPresenter"
-                                          Margin="5"/>
+                                          Margin="3, 3, 0, 2"/>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="Border" Property="Background" Value="{StaticResource DropdownBackgroundBrush}"/>
-                            <Setter TargetName="Border" Property="BorderThickness" Value="3, 0, 0, 0"/>
                             <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource HighlightBrush}"/>
-                            <Setter TargetName="ContentPresenter" Property="Margin" Value="2, 5, 5, 5"/>
+                            <Setter TargetName="Border" Property="Margin" Value="0, 1, 1, 1"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Foreground" Value="{StaticResource HighlightFontBrush}"/>
