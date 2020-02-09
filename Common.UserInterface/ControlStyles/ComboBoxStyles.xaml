@@ -6,14 +6,14 @@
         <themes:ThemeResourceDictionary />
     </ResourceDictionary.MergedDictionaries>
 
-    <SolidColorBrush x:Key="FontBrush" Color="{StaticResource FontColor}"/>
-    <SolidColorBrush x:Key="ReadonlyFontBrush" Color="{StaticResource ReadOnlyFontColor}"/>
-    <SolidColorBrush x:Key="HighlightFontBrush" Color="{StaticResource HighlightFontColor}"/>
-    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource ThemeColor1}"/>
-    <SolidColorBrush x:Key="ArrowBrush" Color="{StaticResource ThemeColor3}"/>
-    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource ThemeColor3}"/>
-    <SolidColorBrush x:Key="HighlightBrush" Color="{StaticResource HighlightColor}"/>
-    <SolidColorBrush x:Key="DropdownBackgroundBrush" Color="{StaticResource ThemeColor3}"/>
+    <SolidColorBrush x:Key="FontBrush" Color="{StaticResource ForegroundColor}"/>
+    <SolidColorBrush x:Key="ReadonlyFontBrush" Color="{StaticResource ReadOnlyForegroundColor}"/>
+    <SolidColorBrush x:Key="HighlightFontBrush" Color="{StaticResource HighlightForegroundColor}"/>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BaseColor2}"/>
+    <SolidColorBrush x:Key="ArrowBrush" Color="{StaticResource BaseColor5}"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BaseColor5}"/>
+    <SolidColorBrush x:Key="HighlightBrush" Color="{StaticResource ThemeColor}"/>
+    <SolidColorBrush x:Key="DropdownBackgroundBrush" Color="{StaticResource BaseColor4}"/>
 
     <ControlTemplate x:Key="ComboBoxToggleButton"
                  TargetType="{x:Type ToggleButton}">
@@ -42,7 +42,7 @@
         </Grid>
     </ControlTemplate>
 
-    <Style x:Key="{x:Type ComboBox}" TargetType="{x:Type ComboBox}">
+    <Style x:Key="DefaultComboBoxStyle" TargetType="{x:Type ComboBox}">
         <Setter Property="Foreground" Value="{StaticResource FontBrush}"/>
         <Setter Property="Background" Value="{StaticResource BackgroundBrush}" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
