@@ -11,6 +11,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Page Update="ControlStyles\ComboBoxStyles.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="ControlStyles\SymbolStyles.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <Page Update="Menus\MenuStyles.xaml">
       <SubType>Designer</SubType>
     </Page>
