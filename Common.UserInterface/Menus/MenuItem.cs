@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Common.UserInterface.Menus
+﻿namespace Common.UserInterface.Menus
 {
     public class MenuItem
     {
