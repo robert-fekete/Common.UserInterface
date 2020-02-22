@@ -7,6 +7,7 @@ namespace Common.UserInterface.Utils
 {
     public class CustomCommand : ICommand
     {
+        private EventHandler? canExecuteChanged;
         private readonly Func<object, Task> action;
         private readonly ILogger? logger;
         private readonly Predicate<object>? canExecute;
@@ -24,8 +25,16 @@ namespace Common.UserInterface.Utils
 
         public event EventHandler CanExecuteChanged
         {
-            add { CommandManager.RequerySuggested += value; }
-            remove { CommandManager.RequerySuggested -= value; }
+            add
+            {
+                canExecuteChanged += value;
+                CommandManager.RequerySuggested += value;
+            }
+            remove
+            {
+                canExecuteChanged -= value;
+                CommandManager.RequerySuggested -= value;
+            }
         }
 
         public bool CanExecute(object parameter)
@@ -43,6 +52,11 @@ namespace Common.UserInterface.Utils
             {
                 logger?.LogErrorAsync("Async execution of the command failed.", ex);
             }
+        }
+
+        public void TriggerCanExecuteChanged()
+        {
+            canExecuteChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 }
