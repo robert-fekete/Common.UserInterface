@@ -21,12 +21,11 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
-                    <Border  Background="{TemplateBinding Background}"
-                             VerticalAlignment="Stretch"
-                             HorizontalAlignment="Stretch"
-                             Padding="27 0">
-                        <ContentPresenter x:Name="ContentPresenter" 
-                                          Content="{TemplateBinding Content}" 
+                    <Border x:Name="Border" 
+                            Background="{TemplateBinding Background}"
+                            VerticalAlignment="Stretch"
+                            HorizontalAlignment="Stretch">
+                        <ContentPresenter Content="{TemplateBinding Content}" 
                                           HorizontalAlignment="Center" 
                                           VerticalAlignment="Center" />
                     </Border>
