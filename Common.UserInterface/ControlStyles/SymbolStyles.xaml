@@ -9,6 +9,7 @@
     <SolidColorBrush x:Key="SymbolGreen" Color="{StaticResource GreenColor}" />
     <SolidColorBrush x:Key="SymbolRed" Color="{StaticResource RedColor}" />
     <SolidColorBrush x:Key="SymbolYellow" Color="{StaticResource YellowColor}" />
+    <SolidColorBrush x:Key="SymbolEdit" Color="{StaticResource ForegroundColor}" />
 
     <Style x:Key="Symbol" TargetType="{x:Type Path}">
         <Setter Property="StrokeThickness" Value="3"/>
@@ -31,5 +32,13 @@
     <Style x:Key="ErrorSymbol" BasedOn="{StaticResource Symbol}" TargetType="{x:Type Path}">
         <Setter Property="Data" Value="M 0 0 L 1 1 M 1 0 L 0 1"/>
         <Setter Property="Stroke" Value="{StaticResource SymbolRed}" />
+    </Style>
+
+    <Style x:Key="EditSymbol" BasedOn="{StaticResource Symbol}" TargetType="{x:Type Path}">
+
+        <Setter Property="Data" Value="M 0.965 4.741 L 0 5 L 0.259 4.035 L 4.035 0.259 L 4.741 0.965 L 0.965 4.741 L 0.259 4.035 
+                                       M 0.322 4.913 L 0.086 4.678
+                                       M 4.363 1.343 L 3.657 0.637"/>
+        <Setter Property="StrokeThickness" Value="1"/>
     </Style>
 </ResourceDictionary>
