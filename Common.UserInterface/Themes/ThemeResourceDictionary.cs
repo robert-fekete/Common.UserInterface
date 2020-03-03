@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Windows;
+using System.Windows.Media;
 
 namespace Common.UserInterface.Themes
 {
@@ -18,6 +19,15 @@ namespace Common.UserInterface.Themes
         public ThemeResourceDictionary()
         {
             UpdateSource();
+        }
+
+        public Color ThemeColor
+        {
+            get => (Color)this["ThemeColor"];
+            set
+            {
+                this["ThemeColor"] = value;
+            }
         }
 
         public Theme CurrentTheme
