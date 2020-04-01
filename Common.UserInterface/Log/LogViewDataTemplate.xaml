@@ -10,8 +10,7 @@
     </ResourceDictionary.MergedDictionaries>
 
 
-    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BaseColor3}" />
-    <SolidColorBrush x:Key="ButtonBrush" Color="{StaticResource BaseColor3}" />
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BaseColor2}" />
     <SolidColorBrush x:Key="InfoForegroundBrush" Color="{StaticResource ForegroundColor}" />
     <SolidColorBrush x:Key="DebugForegroundBrush" Color="{StaticResource BaseColor5}" />
     <SolidColorBrush x:Key="WarningForegroundBrush" Color="{StaticResource YellowColor}" />
@@ -70,7 +69,7 @@
             </ListView>
             <Button Content="Open log file"
                     Grid.Row="1"
-                    Style="{StaticResource LoggerButtonStyle}"
+                    Style="{StaticResource DefaultButtonStyle}"
                     Command="{Binding OpenLogCommand}"
                     Width="120"
                     HorizontalAlignment="Right"/>

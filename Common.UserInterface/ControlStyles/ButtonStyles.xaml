@@ -10,7 +10,6 @@
     <SolidColorBrush x:Key="DisabledFontBrush" Color="{StaticResource DisabledForegroundColor}"/>
     <SolidColorBrush x:Key="HighlightFontBrush" Color="{StaticResource HighlightForegroundColor}"/>
     <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BaseColor2}"/>
-    <SolidColorBrush x:Key="LoggerBackgroundBrush" Color="{StaticResource BaseColor3}"/>
     <SolidColorBrush x:Key="HighlightBrush" Color="{StaticResource ThemeColor}"/>
 
     <Style x:Key="DefaultButtonStyle" TargetType="{x:Type Button}">
@@ -47,9 +46,5 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-    </Style>
-
-    <Style x:Key="LoggerButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource DefaultButtonStyle}">
-        <Setter Property="Background" Value="{StaticResource LoggerBackgroundBrush}"/>
     </Style>
 </ResourceDictionary>
