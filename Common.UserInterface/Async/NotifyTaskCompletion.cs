@@ -3,23 +3,23 @@ using System;
 using System.ComponentModel;
 using System.Threading.Tasks;
 
-namespace Common.UserInterface.Utils
+namespace Common.UserInterface.Async
 {
     // Source: https://docs.microsoft.com/en-us/archive/msdn-magazine/2014/march/async-programming-patterns-for-asynchronous-mvvm-applications-data-binding
-    public sealed class NotifyTaskCompletion<TResult> : INotifyPropertyChanged
+    public sealed class NotifyTaskCompletion : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        private Task<TResult> internalTask;
+        private Task internalTask;
         private readonly ILogger logger;
 
-        public NotifyTaskCompletion(Task<TResult> task, ILogger logger)
+        public NotifyTaskCompletion(Task task, ILogger logger)
         {
             internalTask = task;
             this.logger = logger;
         }
 
-        public NotifyTaskCompletion(Task<TResult> task, PropertyChangedEventHandler propertyChanged, ILogger logger)
+        public NotifyTaskCompletion(Task task, PropertyChangedEventHandler propertyChanged, ILogger logger)
             : this(task, logger)
         {
             PropertyChanged += propertyChanged;
@@ -56,7 +56,7 @@ namespace Common.UserInterface.Utils
                 }
                 catch (Exception ex)
                 {
-                    await logger.LogErrorAsync($"Something went wrong while executing {nameof(NotifyTaskCompletion<TResult>)}", ex);
+                    await logger.LogErrorAsync($"Something went wrong while executing {nameof(NotifyTaskCompletion)}", ex);
                 }
             }
 
@@ -65,15 +65,10 @@ namespace Common.UserInterface.Utils
 
         private async Task NotifyChange(Task task)
         {
-
-            await logger.LogDebugAsync($"{nameof(NotifyTaskCompletion<TResult>)} finished.");
+            await logger.LogDebugAsync($"{nameof(NotifyTaskCompletion)} finished.");
             var propertyChanged = PropertyChanged;
-            if (propertyChanged is null)
-            {
-                return;
-            }
 
-            propertyChanged.Invoke(this, new PropertyChangedEventArgs(nameof(IsCompleted)));
+            propertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsCompleted)));
             // propertyChanged.Invoke(this, new PropertyChangedEventArgs(nameof(Status)));
             // propertyChanged.Invoke(this, new PropertyChangedEventArgs(nameof(IsNotCompleted)));
 
@@ -83,14 +78,14 @@ namespace Common.UserInterface.Utils
             }
             else if (task.IsFaulted)
             {
-                propertyChanged.Invoke(this, new PropertyChangedEventArgs(nameof(IsFaulted)));
-                propertyChanged.Invoke(this, new PropertyChangedEventArgs(nameof(Exception)));
-                propertyChanged.Invoke(this, new PropertyChangedEventArgs(nameof(InnerException)));
-                propertyChanged.Invoke(this, new PropertyChangedEventArgs(nameof(ErrorMessage)));
+                propertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsFaulted)));
+                propertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Exception)));
+                propertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(InnerException)));
+                propertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ErrorMessage)));
             }
             else
             {
-                propertyChanged.Invoke(this, new PropertyChangedEventArgs(nameof(IsSuccessfullyCompleted)));
+                propertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsSuccessfullyCompleted)));
                 // propertyChanged.Invoke(this, new PropertyChangedEventArgs(nameof(Result)));
             }
         }
