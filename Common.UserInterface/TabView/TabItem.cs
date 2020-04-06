@@ -6,7 +6,7 @@ namespace Common.UserInterface.TabView
 {
     public class TabItem
     {
-        public TabItem(string name, string data)
+        public TabItem(string name, object data)
         {
             Name = name;
             Data = data;
