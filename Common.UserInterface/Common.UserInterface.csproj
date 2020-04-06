@@ -35,6 +35,9 @@
     <Page Update="ControlStyles\TextBoxStyles.xaml">
       <SubType>Designer</SubType>
     </Page>
+    <Page Update="TabView\TabViewStyles.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <Page Update="Themes\Dark\Constants.xaml">
       <SubType>Designer</SubType>
     </Page>
