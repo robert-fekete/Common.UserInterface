@@ -15,23 +15,26 @@
         <Setter Property="StrokeThickness" Value="3"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
-        <Setter Property="Stretch" Value="Uniform"/>
+        <Setter Property="Stretch" Value="UniformToFill"/>
         <Setter Property="Width" Value="20"/>
     </Style>
 
     <Style x:Key="SuccessSymbol" BasedOn="{StaticResource Symbol}" TargetType="{x:Type Path}">
         <Setter Property="Data" Value="M 0 0 L 0.707 0.707 L 2.117 -0.707"/>
         <Setter Property="Stroke" Value="{StaticResource SymbolGreen}" />
+        <Setter Property="Stretch" Value="Uniform"/>
     </Style>
 
     <Style x:Key="WarningSymbol" BasedOn="{StaticResource Symbol}" TargetType="{x:Type Path}">
         <Setter Property="Data" Value="M 0 0 L 0.5 -0.866 L 1 0 Z"/>
         <Setter Property="Fill" Value="{StaticResource SymbolYellow}" />
+        <Setter Property="Stretch" Value="Uniform"/>
     </Style>
 
     <Style x:Key="ErrorSymbol" BasedOn="{StaticResource Symbol}" TargetType="{x:Type Path}">
         <Setter Property="Data" Value="M 0 0 L 1 1 M 1 0 L 0 1"/>
         <Setter Property="Stroke" Value="{StaticResource SymbolRed}" />
+        <Setter Property="Stretch" Value="Uniform"/>
     </Style>
 
     <Style x:Key="EditSymbol" BasedOn="{StaticResource Symbol}" TargetType="{x:Type Path}">
@@ -40,5 +43,8 @@
                                        M 0.322 4.913 L 0.086 4.678
                                        M 4.363 1.343 L 3.657 0.637"/>
         <Setter Property="StrokeThickness" Value="1"/>
+        <Setter Property="Stroke" Value="{Binding Foreground, 
+                                                  RelativeSource={RelativeSource Mode=FindAncestor, 
+                                                                                 AncestorType={x:Type Button}}}"/>
     </Style>
 </ResourceDictionary>
