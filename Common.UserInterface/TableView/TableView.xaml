@@ -63,7 +63,7 @@
         </Grid.RowDefinitions>
 
         <ContentControl ContentTemplate="{Binding Path=(local:TableView.HeaderTemplate), 
-                                                  RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type UserControl}}}"
+                                           RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type UserControl}}}"
                         Grid.Row="0"
                         Margin="10, 5"
                         Style="{StaticResource HeaderStyle}"/>
