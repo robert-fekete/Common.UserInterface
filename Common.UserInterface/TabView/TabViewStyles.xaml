@@ -7,6 +7,7 @@
         <themes:ThemeResourceDictionary />
     </ResourceDictionary.MergedDictionaries>
 
+    <SolidColorBrush x:Key="HeaderBackground" Color="{StaticResource BaseColor3}"/>
     <SolidColorBrush x:Key="SelectedHeaderBackground" Color="{StaticResource ThemeColor}"/>
     <SolidColorBrush x:Key="Foreground" Color="{StaticResource ForegroundColor}"/>
     <SolidColorBrush x:Key="HoverForeground" Color="{StaticResource HighlightForegroundColor}"/>
@@ -16,7 +17,7 @@
         <!--<Setter Property="Width" Value="90" />-->
         <!--<Setter Property="Margin" Value="0, 0, 0, -3" />-->
         <Setter Property="Foreground" Value="{StaticResource Foreground}"/>
-        <Setter Property="Margin" Value="10, 0"/>
+        <Setter Property="Margin" Value="10, 0, 0, -3"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListViewItem}">
@@ -69,7 +70,11 @@
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
 
-                        <ItemsPresenter Grid.Row="0"/>
+                        <Border Grid.Row="0"
+                                BorderThickness="0, 0, 0, 3"
+                                BorderBrush="{StaticResource HeaderBackground}">
+                            <ItemsPresenter />
+                        </Border>
 
                         <Grid Grid.Row="1"
                               HorizontalAlignment="Stretch"
