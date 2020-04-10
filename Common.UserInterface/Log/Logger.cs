@@ -1,11 +1,11 @@
-﻿using System;
-using System.Collections.ObjectModel;
+﻿using Common.UserInterface.Utils;
+using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
-using Common.UserInterface.Utils;
 
 namespace Common.UserInterface.Log
 {
@@ -21,7 +21,7 @@ namespace Common.UserInterface.Log
             OpenLogCommand = new CustomCommand(OpenLog, null);
         }
 
-        public ObservableCollection<string> LogMessages { get; } = new ObservableCollection<string>();
+        public List<string> LogMessages { get; } = new List<string>();
         public ICommand OpenLogCommand { get; }
 
         async Task ILogger.LogDebugAsync(string message, CancellationToken cancellationToken)
