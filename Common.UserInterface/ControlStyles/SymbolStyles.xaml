@@ -42,7 +42,7 @@
         <Setter Property="Data" Value="M 0.965 4.741 L 0 5 L 0.259 4.035 L 4.035 0.259 L 4.741 0.965 L 0.965 4.741 L 0.259 4.035 
                                        M 0.322 4.913 L 0.086 4.678
                                        M 4.363 1.343 L 3.657 0.637"/>
-        <Setter Property="StrokeThickness" Value="1"/>
+        <Setter Property="StrokeThickness" Value="1.5"/>
         <Setter Property="Stroke" Value="{Binding Foreground, 
                                                   RelativeSource={RelativeSource Mode=FindAncestor, 
                                                                                  AncestorType={x:Type Button}}}"/>
