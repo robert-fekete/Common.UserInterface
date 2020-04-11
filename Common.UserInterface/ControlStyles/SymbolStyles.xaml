@@ -61,4 +61,14 @@
                                                   RelativeSource={RelativeSource Mode=FindAncestor, 
                                                                                  AncestorType={x:Type Button}}}"/>
     </Style>
+
+    <Style x:Key="AddSymbol" BasedOn="{StaticResource Symbol}" TargetType="{x:Type Path}">
+
+        <Setter Property="Data" Value="M 0.5 0 L 0.5 1 
+                                       M 0 0.5 L 1 0.5"/>
+        <Setter Property="StrokeThickness" Value="1.5"/>
+        <Setter Property="Stroke" Value="{Binding Foreground, 
+                                                  RelativeSource={RelativeSource Mode=FindAncestor, 
+                                                                                 AncestorType={x:Type Button}}}"/>
+    </Style>
 </ResourceDictionary>
