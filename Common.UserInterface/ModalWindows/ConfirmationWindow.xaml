@@ -22,6 +22,12 @@
             <SolidColorBrush x:Key="WindowBorder" Color="{StaticResource ThemeColor}"/>
         </ResourceDictionary>
     </Window.Resources>
+    <Window.InputBindings>
+        <KeyBinding Key="Return" 
+                    Command="{Binding OkCommand}" />
+        <KeyBinding Key="Esc" 
+                    Command="{Binding CancelCommand}" />
+    </Window.InputBindings>
     <Border Background="{StaticResource WindowBackground}"
             BorderBrush="{StaticResource WindowBorder}"
             BorderThickness="2">
