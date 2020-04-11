@@ -40,11 +40,12 @@
                    Grid.Row="0"
                    Grid.ColumnSpan="2"
                    FontSize="20"
+                   Margin="5, 10, 10, 10"
                    Style="{StaticResource DefaultLabelStyle}"/>
 
             <Label Grid.Row="1"
                    Grid.ColumnSpan="2"
-                   Margin="10, 0, 10, 10"
+                   Margin="6, 0, 10, 10"
                    Style="{StaticResource DefaultLabelStyle}">
                 <Label.Content>
                     <AccessText TextWrapping="Wrap" 
