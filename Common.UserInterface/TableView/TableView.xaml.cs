@@ -41,5 +41,14 @@ namespace Common.UserInterface.TableView
         public static readonly DependencyProperty HeaderTemplateProperty =
             DependencyProperty.Register("HeaderTemplate", typeof(DataTemplate), typeof(TableView), new PropertyMetadata(null));
 
+        public bool EnableScrolling
+        {
+            get { return (bool)GetValue(EnableScrollingProperty); }
+            set { SetValue(EnableScrollingProperty, value); }
+        }
+
+        public static readonly DependencyProperty EnableScrollingProperty =
+            DependencyProperty.Register("EnableScrolling", typeof(bool), typeof(TableView), new PropertyMetadata(true));
+
     }
 }

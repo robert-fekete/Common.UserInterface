@@ -53,6 +53,20 @@
                                                               RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
                 </StackPanel>
             </DataTemplate>
+
+            <ControlTemplate x:Key="ScrollingTemplate">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsPresenter />
+                </ScrollViewer>
+            </ControlTemplate>
+
+            <ControlTemplate x:Key="NonScrollingTemplate">
+                <ItemsPresenter />
+            </ControlTemplate>
+
+            <local:TemplateSelectorConverter x:Key="BoolToTemplateConverter" 
+                                             ScrollingTemplate="{StaticResource ScrollingTemplate}"
+                                             NonScrollingTemplate="{StaticResource NonScrollingTemplate}"/>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -63,16 +77,17 @@
         </Grid.RowDefinitions>
 
         <ContentControl ContentTemplate="{Binding Path=(local:TableView.HeaderTemplate), 
-                                           RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type UserControl}}}"
+                                                  RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type UserControl}}}"
                         Grid.Row="0"
                         Margin="10, 5"
                         Style="{StaticResource HeaderStyle}"/>
-        
-        <ScrollViewer Grid.Row="1"
-                      VerticalScrollBarVisibility="Auto">
-            <ItemsControl ItemsSource="{Binding Path=(local:TableView.ItemSource), 
+
+        <ItemsControl ItemsSource="{Binding Path=(local:TableView.ItemSource), 
                                                 RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type UserControl}}}" 
-                          ItemTemplate="{StaticResource ItemTemplate}"/>
-        </ScrollViewer>
+                      ItemTemplate="{StaticResource ItemTemplate}"
+                      Grid.Row="1"
+                      Template="{Binding Path=(local:TableView.EnableScrolling), 
+                                         RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type UserControl}},
+                                         Converter={StaticResource BoolToTemplateConverter}}" />
     </Grid>
 </UserControl>
