@@ -18,10 +18,13 @@
                 <ResourceDictionary Source="..\ControlStyles\LabelStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
-            <SolidColorBrush x:Key="WindowBackground" Color="{StaticResource BaseColor3}"/>
+            <SolidColorBrush x:Key="WindowBackground" Color="{StaticResource BaseColor4}"/>
+            <SolidColorBrush x:Key="WindowBorder" Color="{StaticResource ThemeColor}"/>
         </ResourceDictionary>
     </Window.Resources>
-    <Border Background="{StaticResource WindowBackground}">
+    <Border Background="{StaticResource WindowBackground}"
+            BorderBrush="{StaticResource WindowBorder}"
+            BorderThickness="2">
         <Grid Margin="10">
             <Grid.RowDefinitions>
                 <RowDefinition Height="60"/>

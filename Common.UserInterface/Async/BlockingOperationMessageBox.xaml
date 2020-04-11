@@ -17,7 +17,7 @@
 
                 <ResourceDictionary>
                     <SolidColorBrush x:Key="MessageBoxBorderBrush" Color="{StaticResource ThemeColor}"/>
-                    <SolidColorBrush x:Key="MessageBoxBackgroundBrush" Color="{StaticResource BaseColor3}"/>
+                    <SolidColorBrush x:Key="MessageBoxBackgroundBrush" Color="{StaticResource BaseColor4}"/>
                 </ResourceDictionary>
             </ResourceDictionary.MergedDictionaries>
 
