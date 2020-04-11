@@ -3,7 +3,7 @@ using System;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
-namespace Common.UserInterface.ModelWindows
+namespace Common.UserInterface.ModalWindows
 {
     internal class ConfirmationWindowViewModel
     {

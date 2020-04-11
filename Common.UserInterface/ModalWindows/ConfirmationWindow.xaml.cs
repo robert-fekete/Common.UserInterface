@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Windows;
 
-namespace Common.UserInterface.ModelWindows
+namespace Common.UserInterface.ModalWindows
 {
     /// <summary>
     /// Interaction logic for ConfirmationWindow.xaml
