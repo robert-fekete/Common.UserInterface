@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -7,6 +8,7 @@ namespace Common.UserInterface.TableView
     /// <summary>
     /// Interaction logic for TableView.xaml
     /// </summary>
+    [Obsolete("Use DataGrid with TableStyles")]
     public partial class TableView : UserControl
     {
         public TableView()
