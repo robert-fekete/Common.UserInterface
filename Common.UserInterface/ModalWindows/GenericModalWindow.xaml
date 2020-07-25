@@ -1,0 +1,46 @@
+﻿<Window x:Class="Common.UserInterface.ModalWindows.GenericModalWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:theme="clr-namespace:Common.UserInterface.Themes"
+        mc:Ignorable="d"
+        WindowStyle="SingleBorderWindow" 
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterOwner"
+        x:ClassModifier="internal"
+        KeyDown="OnWindowKeyDown">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <theme:ThemeResourceDictionary/>
+                <ResourceDictionary Source="..\ControlStyles\ButtonStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <SolidColorBrush x:Key="WindowBackground" Color="{StaticResource BaseColor4}"/>
+            <SolidColorBrush x:Key="WindowBorder" Color="{StaticResource ThemeColor}"/>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Border Background="{StaticResource WindowBackground}"
+        BorderBrush="{StaticResource WindowBorder}"
+        BorderThickness="2">
+
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="50"/>
+            </Grid.RowDefinitions>
+            
+            <!-- Content and ContentTemplate is set in code behind -->
+            <ContentControl x:Name="ContentPresenter"
+                            Grid.Row="0"/>
+            
+            <Button Content="Ok"
+                    Grid.Row="1"
+                    Width="70"
+                    Style="{StaticResource DefaultButtonStyle}"
+                    Click="OnOkClick"/>
+        </Grid>
+    </Border>
+</Window>
