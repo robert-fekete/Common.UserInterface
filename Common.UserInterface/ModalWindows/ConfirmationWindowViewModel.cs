@@ -9,9 +9,8 @@ namespace Common.UserInterface.ModalWindows
     {
         private readonly Action<bool> closeAction;
 
-        public ConfirmationWindowViewModel(string header, string description, Action<bool> closeAction)
+        public ConfirmationWindowViewModel(string description, Action<bool> closeAction)
         {
-            Header = header;
             Description = description;
             this.closeAction = closeAction;
 
@@ -22,7 +21,6 @@ namespace Common.UserInterface.ModalWindows
         public ICommand OkCommand { get; }
         public ICommand CancelCommand { get; }
 
-        public string Header { get; }
         public string Description { get; }
 
         private Task OkClicked(object arg)

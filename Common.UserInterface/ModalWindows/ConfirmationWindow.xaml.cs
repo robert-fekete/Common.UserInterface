@@ -6,12 +6,13 @@ namespace Common.UserInterface.ModalWindows
     /// <summary>
     /// Interaction logic for ConfirmationWindow.xaml
     /// </summary>
-    public partial class ConfirmationWindow : Window
+    public partial class ConfirmationWindow
     {
         public ConfirmationWindow(string header, string description)
         {
             InitializeComponent();
-            DataContext = new ConfirmationWindowViewModel(header, description, result =>
+            Title = header;
+            DataContext = new ConfirmationWindowViewModel(description, result =>
             {
                 DialogResult = result;
                 Close();
