@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using Common.UserInterface.Windows;
+using System.Windows;
 using System.Windows.Input;
 
 namespace Common.UserInterface.ModalWindows
@@ -6,7 +7,7 @@ namespace Common.UserInterface.ModalWindows
     /// <summary>
     /// Interaction logic for GenericModalWindow.xaml
     /// </summary>
-    internal partial class GenericModalWindow : Window
+    internal partial class GenericModalWindow
     {
         public GenericModalWindow(string title, object data, DataTemplate dataTemplate)
         {
