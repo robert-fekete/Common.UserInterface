@@ -4,6 +4,8 @@
                     xmlns:local="clr-namespace:Common.UserInterface.Windows"
                     xmlns:i="http://schemas.microsoft.com/xaml/behaviors">
 
+    <!--Based on: https://github.com/DinoChan/WindowDemo-->
+    
     <ResourceDictionary.MergedDictionaries>
         <themes:ThemeResourceDictionary />
     </ResourceDictionary.MergedDictionaries>
