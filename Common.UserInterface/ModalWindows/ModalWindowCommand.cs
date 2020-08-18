@@ -15,12 +15,6 @@ namespace Common.UserInterface.ModalWindows
             set { SetValue(TitleProperty, value); }
         }
 
-        public IValueConverter Converter
-        {
-            get { return (IValueConverter)GetValue(ConverterProperty); }
-            set { SetValue(ConverterProperty, value); }
-        }
-
         public object Content
         {
             get { return GetValue(ContentProperty); }
@@ -49,17 +43,12 @@ namespace Common.UserInterface.ModalWindows
 
         public void Execute(object parameter)
         {
-            object content = Content;
-            if (Converter != null)
-            {
-                content = Converter.Convert(content, null, null, null);
-            }
-            var window = new GenericModalWindow(Title, content, ContentTemplate, ButtonType);
+            var window = new GenericModalWindow(Title, Content, ContentTemplate, ButtonType);
             window.ShowDialog();
 
-            if ((window.DialogResult ?? false) && (Command?.CanExecute(content) ?? false))
+            if ((window.DialogResult ?? false) && (Command?.CanExecute(Content) ?? false))
             {
-                Command.Execute(content);
+                Command.Execute(Content);
             }
         }
 
@@ -73,13 +62,6 @@ namespace Common.UserInterface.ModalWindows
             typeof(string),
             typeof(ModalWindowCommand),
             new FrameworkPropertyMetadata(string.Empty)
-            );
-
-        public static readonly DependencyProperty ConverterProperty = DependencyProperty.Register(
-            nameof(Converter),
-            typeof(IValueConverter),
-            typeof(ModalWindowCommand),
-            new FrameworkPropertyMetadata(null)
             );
 
         public static readonly DependencyProperty ContentTemplateProperty = DependencyProperty.Register(
