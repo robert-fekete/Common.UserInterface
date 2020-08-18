@@ -1,5 +1,4 @@
-﻿using Common.UserInterface.Windows;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Input;
 
 namespace Common.UserInterface.ModalWindows
@@ -9,27 +8,62 @@ namespace Common.UserInterface.ModalWindows
     /// </summary>
     internal partial class GenericModalWindow
     {
-        public GenericModalWindow(string title, object data, DataTemplate dataTemplate)
+        public GenericModalWindow(string title, object content, DataTemplate contentTemplate, ButtonTypes buttonType)
         {
             InitializeComponent();
             Title = title;
-            ContentPresenter.Content = data;
-            ContentPresenter.ContentTemplate = dataTemplate;
+            ContentPresenter.Content = content;
+            ContentPresenter.ContentTemplate = contentTemplate;
 
+            InitializeButtons(buttonType);
             Owner = Application.Current.MainWindow;
+        }
+
+        private void InitializeButtons(ButtonTypes buttonType)
+        {
+            if (buttonType == ButtonTypes.OkButton)
+            {
+                OkButton.Visibility = Visibility.Visible;
+                CancelButton.Visibility = Visibility.Collapsed;
+            }
+            else if (buttonType == ButtonTypes.OkCancelButtons)
+            {
+                OkButton.Visibility = Visibility.Visible;
+                CancelButton.Visibility = Visibility.Visible;
+            }
         }
 
         private void OnOkClick(object sender, RoutedEventArgs e)
         {
-            Close();
+            SuccessClose();
+        }
+
+        private void OnCancelClick(object sender, RoutedEventArgs e)
+        {
+            CancelClose();
         }
 
         private void OnWindowKeyDown(object sender, KeyEventArgs e)
         {
-            if (e.Key == Key.Enter || e.Key == Key.Escape)
+            if (e.Key == Key.Enter) 
             {
-                Close();
+                SuccessClose();
             }
+            else if (e.Key == Key.Escape)
+            {
+                CancelClose();
+            }
+        }
+
+        private void SuccessClose()
+        {
+            DialogResult = true;
+            Close();
+        }
+
+        private void CancelClose()
+        {
+            Close();
         }
     }
 }

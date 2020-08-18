@@ -9,10 +9,10 @@ namespace Common.UserInterface.ModalWindows
     {
         public event EventHandler? CanExecuteChanged;
 
-        public DataTemplate DataTemplate
+        public string Title
         {
-            get { return (DataTemplate)GetValue(DataTemplateProperty); }
-            set { SetValue(DataTemplateProperty, value); }
+            get { return (string)GetValue(TitleProperty); }
+            set { SetValue(TitleProperty, value); }
         }
 
         public IValueConverter Converter
@@ -21,22 +21,46 @@ namespace Common.UserInterface.ModalWindows
             set { SetValue(ConverterProperty, value); }
         }
 
-        public string Title
+        public object Content
         {
-            get { return (string)GetValue(TitleProperty); }
-            set { SetValue(TitleProperty, value); }
+            get { return GetValue(ContentProperty); }
+            set { SetValue(ContentProperty, value); }
+        }
+
+        public DataTemplate ContentTemplate
+        {
+            get { return (DataTemplate)GetValue(ContentTemplateProperty); }
+            set { SetValue(ContentTemplateProperty, value); }
+        }
+
+        public ICommand Command
+        {
+            get { return (ICommand)GetValue(CommandProperty); }
+            set { SetValue(CommandProperty, value); }
+        }
+
+        public ButtonTypes ButtonType
+        {
+            get { return (ButtonTypes)GetValue(ButtonTypeProperty); }
+            set { SetValue(ButtonTypeProperty, value); }
         }
 
         public bool CanExecute(object parameter) => true;
 
         public void Execute(object parameter)
         {
+            object content = Content;
             if (Converter != null)
             {
-                parameter = Converter.Convert(parameter, null, null, null);
+                content = Converter.Convert(content, null, null, null);
             }
-            var window = new GenericModalWindow(Title, parameter, DataTemplate);
+            var window = new GenericModalWindow(Title, content, ContentTemplate, ButtonType);
             window.ShowDialog();
+
+            if ((window.DialogResult ?? false) && (Command?.CanExecute(content) ?? false))
+            {
+                Command.Execute(content);
+            }
         }
 
         protected override Freezable CreateInstanceCore()
@@ -58,11 +82,38 @@ namespace Common.UserInterface.ModalWindows
             new FrameworkPropertyMetadata(null)
             );
 
-        public static readonly DependencyProperty DataTemplateProperty = DependencyProperty.Register(
-            nameof(DataTemplate),
+        public static readonly DependencyProperty ContentTemplateProperty = DependencyProperty.Register(
+            nameof(ContentTemplate),
             typeof(DataTemplate),
             typeof(ModalWindowCommand),
             new FrameworkPropertyMetadata(null)
             );
+
+        public static readonly DependencyProperty ContentProperty = DependencyProperty.Register(
+            nameof(Content),
+            typeof(object),
+            typeof(ModalWindowCommand),
+            new FrameworkPropertyMetadata(null)
+            );
+
+        public static readonly DependencyProperty CommandProperty = DependencyProperty.Register(
+            nameof(Command),
+            typeof(ICommand),
+            typeof(ModalWindowCommand),
+            new FrameworkPropertyMetadata(null)
+            );
+
+        public static readonly DependencyProperty ButtonTypeProperty = DependencyProperty.Register(
+            nameof(ButtonType),
+            typeof(ButtonTypes),
+            typeof(ModalWindowCommand),
+            new FrameworkPropertyMetadata(ButtonTypes.OkButton)
+            );
+    }
+
+    public enum ButtonTypes
+    {
+        OkButton,
+        OkCancelButtons
     }
 }

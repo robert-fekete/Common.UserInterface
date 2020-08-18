@@ -37,12 +37,24 @@
             <!-- Content and ContentTemplate is set in code behind -->
             <ContentControl x:Name="ContentPresenter"
                             Grid.Row="0"/>
-            
-            <Button Content="Ok"
-                    Grid.Row="1"
-                    Width="70"
-                    Style="{StaticResource DefaultButtonStyle}"
-                    Click="OnOkClick"/>
+
+            <StackPanel Orientation="Horizontal"
+                        Grid.Row="1"
+                        Margin="0, 20, 0, 0"
+                        HorizontalAlignment="Center">
+                <Button x:Name="OkButton" 
+                        Content="Ok"
+                        Width="70"
+                        Margin="10,0"
+                        Style="{StaticResource DefaultButtonStyle}"
+                        Click="OnOkClick"/>
+                <Button x:Name="CancelButton" 
+                        Content="Cancel"
+                        Width="70"
+                        Margin="10,0"
+                        Style="{StaticResource DefaultButtonStyle}"
+                        Click="OnCancelClick"/>
+            </StackPanel>
         </Grid>
     </Border>
 </windows:MyWindow>
