@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
@@ -27,10 +28,16 @@ namespace Common.UserInterface.ModalWindows
             set { SetValue(ContentTemplateProperty, value); }
         }
 
-        public ICommand Command
+        public ICommand OkCommand
         {
-            get { return (ICommand)GetValue(CommandProperty); }
-            set { SetValue(CommandProperty, value); }
+            get { return (ICommand)GetValue(OkCommandProperty); }
+            set { SetValue(OkCommandProperty, value); }
+        }
+
+        public ICommand CancelCommand
+        {
+            get { return (ICommand)GetValue(CancelCommandProperty); }
+            set { SetValue(CancelCommandProperty, value); }
         }
 
         public ButtonTypes ButtonType
@@ -46,9 +53,19 @@ namespace Common.UserInterface.ModalWindows
             var window = new GenericModalWindow(Title, Content, ContentTemplate, ButtonType);
             window.ShowDialog();
 
-            if ((window.DialogResult ?? false) && (Command?.CanExecute(Content) ?? false))
+            if (window.DialogResult ?? false)
             {
-                Command.Execute(Content);
+                if (OkCommand?.CanExecute(Content) ?? false)
+                {
+                    OkCommand.Execute(Content);
+                }
+            }
+            else
+            {
+                if (CancelCommand?.CanExecute(Content) ?? false)
+                {
+                    CancelCommand.Execute(Content);
+                }
             }
         }
 
@@ -78,8 +95,15 @@ namespace Common.UserInterface.ModalWindows
             new FrameworkPropertyMetadata(null)
             );
 
-        public static readonly DependencyProperty CommandProperty = DependencyProperty.Register(
-            nameof(Command),
+        public static readonly DependencyProperty OkCommandProperty = DependencyProperty.Register(
+            nameof(OkCommand),
+            typeof(ICommand),
+            typeof(ModalWindowCommand),
+            new FrameworkPropertyMetadata(null)
+            );
+
+        public static readonly DependencyProperty CancelCommandProperty = DependencyProperty.Register(
+            nameof(CancelCommand),
             typeof(ICommand),
             typeof(ModalWindowCommand),
             new FrameworkPropertyMetadata(null)
