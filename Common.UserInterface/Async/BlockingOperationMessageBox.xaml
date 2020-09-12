@@ -81,7 +81,7 @@
                         Grid.Row="2"
                         Width="70"
                         Style="{StaticResource DefaultButtonStyle}"
-                        Command="{Binding Logger.OpenLogCommand}"/>
+                        Command="{Binding LoggerViewModel.OpenLogCommand}"/>
             </Grid>
         </Border>
     </Grid>

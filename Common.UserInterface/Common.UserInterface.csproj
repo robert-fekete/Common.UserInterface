@@ -15,6 +15,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Submodules\common.primitives\Common.Primitives\Common.Primitives.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Page Update="ControlStyles\ComboBoxStyles.xaml">
       <SubType>Designer</SubType>
     </Page>

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using Common.Primitives.Log;
 using Common.UserInterface.Log;
 
 namespace Common.UserInterface.Utils

@@ -1,4 +1,5 @@
-﻿using Common.UserInterface.Log;
+﻿using Common.Primitives.Log;
+using Common.UserInterface.Log;
 using System;
 using System.ComponentModel;
 using System.Threading.Tasks;
@@ -7,17 +8,20 @@ namespace Common.UserInterface.Async
 {
     public class BlockingOperationViewModel : INotifyPropertyChanged
     {
+        private readonly ILogger logger;
+
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public BlockingOperationViewModel(Logger logger)
+        public BlockingOperationViewModel(LoggerViewModel loggerViewModel, ILogger logger)
         {
             LoadingMessage = "Loading...";
-            Logger = logger;
+            LoggerViewModel = loggerViewModel;
+            this.logger = logger;
         }
 
         public NotifyTaskCompletion? Operation { get; private set; }
         public string LoadingMessage { get; private set; }
-        public Logger Logger { get; }
+        public LoggerViewModel LoggerViewModel { get; }
 
         public async Task StartOperationAsync(Task operation, string loadingMessage)
         {
@@ -27,7 +31,7 @@ namespace Common.UserInterface.Async
             }
 
             LoadingMessage = loadingMessage;
-            Operation = new NotifyTaskCompletion(operation, Logger);
+            Operation = new NotifyTaskCompletion(operation, logger);
 
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(LoadingMessage)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Operation)));
