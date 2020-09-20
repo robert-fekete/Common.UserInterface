@@ -11,11 +11,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Common.Primitives" Version="1.0.1" />
     <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.19" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\Submodules\common.primitives\Common.Primitives\Common.Primitives.csproj" />
   </ItemGroup>
 
   <ItemGroup>
