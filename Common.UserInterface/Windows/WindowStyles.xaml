@@ -150,9 +150,11 @@
                 <ControlTemplate TargetType="{x:Type local:MyWindow}">
                     <Border BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness, Converter={StaticResource BorderConverter}}"
-                            x:Name="WindowBorder">
+                            x:Name="WindowBorder"
+                            KeyboardNavigation.IsTabStop="False">
                         <Grid x:Name="LayoutRoot"
-                              Background="{TemplateBinding Background}">
+                              Background="{TemplateBinding Background}"
+                              KeyboardNavigation.IsTabStop="False">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="*" />
@@ -161,7 +163,8 @@
                             <Grid x:Name="PART_WindowTitleGrid"
                                   Grid.Row="0"
                                   Height="30"
-                                  Background="{TemplateBinding BorderBrush}">
+                                  Background="{TemplateBinding BorderBrush}"
+                                  KeyboardNavigation.IsTabStop="False">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />

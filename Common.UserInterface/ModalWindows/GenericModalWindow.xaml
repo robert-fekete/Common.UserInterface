@@ -13,7 +13,8 @@
                   BorderThickness="2"
                   x:ClassModifier="internal"
                   KeyDown="OnWindowKeyDown"
-                  Style="{DynamicResource DefaultWindowStyle}">
+                  Style="{DynamicResource DefaultWindowStyle}"
+                  FocusManager.FocusedElement="{Binding ElementName=ContentPresenter}">
     <windows:MyWindow.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -36,6 +37,7 @@
             
             <!-- Content and ContentTemplate is set in code behind -->
             <ContentControl x:Name="ContentPresenter"
+                            KeyboardNavigation.IsTabStop="False"
                             Grid.Row="0"/>
 
             <StackPanel Orientation="Horizontal"
