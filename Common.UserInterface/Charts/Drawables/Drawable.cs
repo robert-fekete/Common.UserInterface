@@ -1,0 +1,38 @@
+﻿using System.ComponentModel;
+
+namespace Common.UserInterface.Charts.Drawables
+{
+    internal abstract class Drawable : INotifyPropertyChanged
+    {
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected ChartBase lineChart;
+
+        public Drawable(ChartBase lineChart)
+        {
+            this.lineChart = lineChart;
+
+            lineChart.PropertyChanged += SizeChanged;
+        }
+
+        protected abstract void OnXAxisChanged();
+        protected abstract void OnYAxisChanged();
+
+        protected void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        private void SizeChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(ChartBase.XAxisPosition))
+            {
+                OnYAxisChanged();
+            }
+            if (e.PropertyName == nameof(ChartBase.CanvasMaxX))
+            {
+                OnXAxisChanged();
+            }
+        }
+    }
+}

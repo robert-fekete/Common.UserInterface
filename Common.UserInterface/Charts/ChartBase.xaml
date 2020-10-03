@@ -1,0 +1,70 @@
+﻿<UserControl x:Class="Common.UserInterface.Charts.ChartBase"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Common.UserInterface.Charts"
+             xmlns:themes="clr-namespace:Common.UserInterface.Themes"
+             x:ClassModifier="internal"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <themes:ThemeResourceDictionary />
+            </ResourceDictionary.MergedDictionaries>
+
+            <SolidColorBrush x:Key="LegendColor" Color="{StaticResource ForegroundColor}"/>
+            <SolidColorBrush x:Key="LineColor" Color="{StaticResource ThemeColor}"/>
+
+            <DataTemplate x:Key="PointTemplate">
+                <Grid Width="{Binding DataContext.PointRadius, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
+                      Height="{Binding DataContext.PointRadius, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
+                      Background="Transparent"
+                      ToolTip="Tooltip">
+                    <Ellipse Width="5"
+                             Height="5"
+                             Fill="{StaticResource LineColor}"/>
+                </Grid>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <!--<Viewbox Stretch="Uniform"
+             HorizontalAlignment="Left"
+             VerticalAlignment="Top">-->
+    <Grid x:Name="Root"
+            Background="#1100FF00">
+        <Line x:Name="YAxis" 
+                X1="{Binding AxisMargin}"
+                Y1="0"
+                X2="{Binding AxisMargin}"
+                Y2="{Binding YAxisEnd}"
+                Stroke="{StaticResource LegendColor}"
+                StrokeThickness="1"/>
+        <Line x:Name="XAxis"
+                X1="25"
+                Y1="{Binding XAxisPosition}"
+                X2="{Binding XAxisEnd}"
+                Y2="{Binding XAxisPosition}"
+                Stroke="{StaticResource LegendColor}"
+                StrokeThickness="1"/>
+    <ItemsControl ItemsSource="{Binding Drawables}"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch"
+                  ItemTemplate="{StaticResource PointTemplate}"
+                  Margin="{Binding CanvasMargin}"
+                  x:Name="ChartCanvas">
+        <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Canvas Background="#2200FF00"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemContainerStyle>
+                <Style TargetType="ContentPresenter">
+                    <Setter Property="Canvas.Left" Value="{Binding Path=X}" />
+                    <Setter Property="Canvas.Top" Value="{Binding Path=Y}" />
+                </Style>
+            </ItemsControl.ItemContainerStyle>
+        </ItemsControl>
+    </Grid>
+    <!--</Viewbox>--> 
+</UserControl>
