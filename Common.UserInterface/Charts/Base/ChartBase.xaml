@@ -31,8 +31,7 @@
                       Background="Transparent"
                       Margin="-8.5, -8.5, 0, 0"
                       MouseEnter="DataPointMouseEnter"
-                      MouseLeave="DataPointMouseLeave"
-                      ToolTip="Tooltip">
+                      MouseLeave="DataPointMouseLeave">
                     <Ellipse Width="5"
                              Height="5"
                              HorizontalAlignment="Center"
@@ -56,7 +55,7 @@
                 <Grid Height="20"
                       Margin="0, 15, 0, 0"
                       Visibility="{Binding DataContext.SelectedDataPoint, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}},
-                                                                       Converter={StaticResource NullVisibleConverter}}">
+                                                                          Converter={StaticResource NullVisibleConverter}}">
                     <TextBlock Text="{Binding Label}"
                                Width="{Binding DataContext.AxisMargin, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
                                HorizontalAlignment="Left"
@@ -71,6 +70,27 @@
                           Stroke="{StaticResource LegendColor}"
                           StrokeDashArray="0.7, 5"
                           StrokeThickness="0.7"/>
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="GridMarkerTemplate">
+
+                <Grid Visibility="{Binding DataContext.SelectedDataPoint, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}},
+                                                                          Converter={StaticResource NullVisibleConverter}}">
+                    <TextBlock Text="{Binding Label}"
+                               Height="30"
+                               Width="90"
+                               Margin="-45, 0, 0, 0"
+                               Padding="0, 5"
+                               TextAlignment="Center"
+                               VerticalAlignment="Top"
+                               Foreground="{StaticResource LegendColor}"/>
+                    <Line X1="0"
+                          Y1="-5"
+                          X2="0"
+                          Y2="5"
+                          Stroke="{StaticResource LegendColor}"
+                          StrokeThickness="1"/>
                 </Grid>
             </DataTemplate>
 
@@ -120,18 +140,7 @@
                                             LineTemplate="{StaticResource LineTemplate}"/>
         </ResourceDictionary>
     </UserControl.Resources>
-    <!--<Viewbox Stretch="Uniform"
-             HorizontalAlignment="Left"
-             VerticalAlignment="Top">-->
-    <Grid x:Name="Root"
-          Background="#1100FF00">
-        <!--<Line x:Name="YAxis" 
-                X1="{Binding AxisMargin}"
-                Y1="0"
-                X2="{Binding AxisMargin}"
-                Y2="{Binding YAxisEnd}"
-                Stroke="{StaticResource LegendColor}"
-                StrokeThickness="1"/>-->
+    <Grid x:Name="Root"><!-- Background="#1100FF00" -->
         <Line x:Name="XAxis"
                 X1="25"
                 Y1="{Binding XAxisPosition}"
@@ -139,9 +148,9 @@
                 Y2="{Binding XAxisPosition}"
                 Stroke="{StaticResource LegendColor}"
                 StrokeThickness="1"/>
-        
+
         <!-- Horizontal grid lines -->
-        <ItemsControl ItemsSource="{Binding GridLines}"
+        <ItemsControl ItemsSource="{Binding HorizontalGridLines}"
                       HorizontalAlignment="Stretch"
                       VerticalAlignment="Stretch"
                       ItemTemplate="{StaticResource GridLineTemplate}">
@@ -157,7 +166,27 @@
                 </Style>
             </ItemsControl.ItemContainerStyle>
         </ItemsControl>
-        
+
+        <!-- Vertical grid lines -->
+        <ItemsControl ItemsSource="{Binding VerticalGridLines}"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch"
+                      
+                      ItemTemplate="{StaticResource GridMarkerTemplate}">
+
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Canvas/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemContainerStyle>
+                <Style TargetType="ContentPresenter">
+                    <Setter Property="Canvas.Left" Value="{Binding Path=X}" />
+                    <Setter Property="Canvas.Top" Value="{Binding Path=Y}" />
+                </Style>
+            </ItemsControl.ItemContainerStyle>
+        </ItemsControl>
+
         <!-- Cursors -->
         <ContentControl Content="{Binding SelectedDataPoint}"
                         ContentTemplate="{StaticResource CursorsTemplate}"
@@ -172,7 +201,7 @@
                       x:Name="ChartCanvas">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <Canvas Background="#2200FF00"/>
+                    <Canvas /><!-- Background="#2200FF00" -->
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemContainerStyle>
@@ -183,5 +212,4 @@
             </ItemsControl.ItemContainerStyle>
         </ItemsControl>
     </Grid>
-    <!--</Viewbox>--> 
 </UserControl>

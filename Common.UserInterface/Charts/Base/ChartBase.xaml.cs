@@ -1,5 +1,6 @@
 ﻿using Common.UserInterface.Charts.DataTransformers;
 using Common.UserInterface.Charts.Drawables;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows;
@@ -30,7 +31,8 @@ namespace Common.UserInterface.Charts.Base
         }
 
         public bool IsDataPresent => Drawables != null && DomainDataTransformer != null && ValueDataTransformer != null;
-        public List<DrawableGridLine> GridLines { get; set; } = new List<DrawableGridLine>();
+        public List<DrawableGridLine> HorizontalGridLines { get; set; } = new List<DrawableGridLine>();
+        public List<DrawableGridMarker> VerticalGridLines { get; set; } = new List<DrawableGridMarker>();
         public DrawableSelection? SelectedDataPoint { get; set; }
         public double GridLineGap => 100;
         public double AxisMargin => 50;
@@ -123,20 +125,26 @@ namespace Common.UserInterface.Charts.Base
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(XAxisPosition)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ViewportMaxX)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Drawables)));
-            RedrawGrid();
+
+            if (e is null || e.HeightChanged)
+            {
+                RedrawHorizontalGrid();
+            }
+            if (e is null || e.WidthChanged)
+            {
+                RedrawVerticalGrid();
+            }
         }
 
-        private void RedrawGrid()
+        private void RedrawHorizontalGrid()
         {
             var numberOfLines = (int)(ViewportMaxY + SmallMargin - ViewportMinY) / (int)GridLineGap;
-            if (GridLines.Count == numberOfLines)
+            if (HorizontalGridLines.Count == numberOfLines)
             {
                 return;
             }
 
-
             var gridLines = new List<DrawableGridLine>();
-
             if (numberOfLines > 0)
             {
                 var normalizedGapSize = (NormalizedMaxY - NormalizedMinY) / numberOfLines;
@@ -146,8 +154,30 @@ namespace Common.UserInterface.Charts.Base
                     gridLines.Add(gridLine);
                 }
             }
-            GridLines = gridLines;
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(GridLines)));
+            HorizontalGridLines = gridLines;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HorizontalGridLines)));
+        }
+
+        private void RedrawVerticalGrid()
+        {
+            var numberOfLines = (int)(ViewportMaxX + SmallMargin - ViewportMinY) / (int)GridLineGap;
+            if (VerticalGridLines.Count == numberOfLines)
+            {
+                return;
+            }
+
+            var gridLines = new List<DrawableGridMarker>();
+            if (numberOfLines > 0)
+            {
+                var normalizedGapSize = (NormalizedMaxX - NormalizedMinX) / numberOfLines;
+                for (int x = NormalizedMinX; x < NormalizedMaxX + 10; x += normalizedGapSize)
+                {
+                    var gridLine = new DrawableGridMarker(x, DomainDataTransformer.GetLabel(x), this);
+                    gridLines.Add(gridLine);
+                }
+            }
+            VerticalGridLines = gridLines;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(VerticalGridLines)));
         }
 
         private void OnPropertyChanged(string propertyName)
