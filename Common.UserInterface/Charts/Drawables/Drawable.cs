@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using Common.UserInterface.Charts.Base;
+using System.ComponentModel;
 
 namespace Common.UserInterface.Charts.Drawables
 {
@@ -6,13 +7,13 @@ namespace Common.UserInterface.Charts.Drawables
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        protected ChartBase lineChart;
+        protected ChartBase chartBase;
 
-        public Drawable(ChartBase lineChart)
+        public Drawable(ChartBase chartBase)
         {
-            this.lineChart = lineChart;
+            this.chartBase = chartBase;
 
-            lineChart.PropertyChanged += SizeChanged;
+            chartBase.PropertyChanged += SizeChanged;
         }
 
         protected abstract void OnXAxisChanged();
