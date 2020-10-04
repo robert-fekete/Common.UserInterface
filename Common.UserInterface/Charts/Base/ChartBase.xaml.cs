@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace Common.UserInterface.Charts.Base
 {
@@ -30,6 +31,7 @@ namespace Common.UserInterface.Charts.Base
 
         public bool IsDataPresent => Drawables != null && DomainDataTransformer != null && ValueDataTransformer != null;
         public List<DrawableGridLine> GridLines { get; set; } = new List<DrawableGridLine>();
+        public DrawableSelection? SelectedDataPoint { get; set; }
         public double GridLineGap => 100;
         public double AxisMargin => 50;
         public double SmallMargin => 25;
@@ -126,7 +128,7 @@ namespace Common.UserInterface.Charts.Base
 
         private void RedrawGrid()
         {
-            var numberOfLines = (int)(ViewportMaxY - ViewportMinY) / (int)GridLineGap;
+            var numberOfLines = (int)(ViewportMaxY + SmallMargin - ViewportMinY) / (int)GridLineGap;
             if (GridLines.Count == numberOfLines)
             {
                 return;
@@ -137,7 +139,7 @@ namespace Common.UserInterface.Charts.Base
 
             if (numberOfLines > 0)
             {
-                var normalizedGapSize = (NormalizedMaxY + 10 - NormalizedMinY) / numberOfLines;
+                var normalizedGapSize = (NormalizedMaxY - NormalizedMinY) / numberOfLines;
                 for (int y = NormalizedMinY; y < NormalizedMaxY + 10; y += normalizedGapSize)
                 {
                     var gridLine = new DrawableGridLine(y, ValueDataTransformer.GetLabel(y), this);
@@ -151,6 +153,30 @@ namespace Common.UserInterface.Charts.Base
         private void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        private void DataPointMouseEnter(object sender, MouseEventArgs e)
+        {
+            if(!(sender is Grid grid) || !(grid.DataContext is DrawablePoint point))
+            {
+                return;
+            }
+
+            if (Keyboard.Modifiers != ModifierKeys.Control)
+            {
+                return;
+            }
+
+            var valueLabel = ValueDataTransformer.GetLabel(point.NormalizedY);
+            var domainLabel = DomainDataTransformer.GetLabel(point.NormalizedX);
+            SelectedDataPoint = new DrawableSelection(point.NormalizedX, point.NormalizedY, valueLabel, domainLabel, this);
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedDataPoint)));
+        }
+
+        private void DataPointMouseLeave(object sender, MouseEventArgs e)
+        {
+            SelectedDataPoint = null;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedDataPoint)));
         }
     }
 }

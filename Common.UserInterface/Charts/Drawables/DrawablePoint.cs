@@ -5,19 +5,18 @@ namespace Common.UserInterface.Charts.Drawables
     // TODO: Maybe make input paramters (x, y) integer and make ScaleX/ScaleY take integers
     class DrawablePoint : Drawable
     {
-        private readonly double x;
-        private readonly double y;
-
-        public DrawablePoint(double x, double y, ChartBase chartBase)
+        public DrawablePoint(int x, int y, ChartBase chartBase)
             : base(chartBase)
         {
-            this.x = x;
-            this.y = y;
+            NormalizedX = x;
+            NormalizedY = y;
         }
 
-        public double X => chartBase.ScaleX(x);
-        public double Y => chartBase.ScaleY(y);
+        public double X => chartBase.ScaleX(NormalizedX);
+        public double Y => chartBase.ScaleY(NormalizedY);
 
+        public int NormalizedX { get; }
+        public int NormalizedY { get; }
         protected override void OnXAxisChanged()
         {
             OnPropertyChanged(nameof(X));

@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Common.UserInterface.Charts.Base"
              xmlns:themes="clr-namespace:Common.UserInterface.Themes"
+             xmlns:converters="clr-namespace:Common.UserInterface.Converters"
              x:ClassModifier="internal"
              mc:Ignorable="d">
     <UserControl.Resources>
@@ -16,11 +17,21 @@
             <SolidColorBrush x:Key="LegendColor" Color="{StaticResource ForegroundColor}"/>
             <SolidColorBrush x:Key="LineColor" Color="{StaticResource ThemeColor}"/>
 
+            <converters:NullToVisibilityConverter x:Key="NullCollapsedConverter"
+                                                  NotNullVisibility="Visible"
+                                                  NullVisibility="Collapsed"/>
+
+            <converters:NullToVisibilityConverter x:Key="NullVisibleConverter"
+                                                  NullVisibility="Visible"
+                                                  NotNullVisibility="Collapsed"/>
+
             <DataTemplate x:Key="PointTemplate">
-                <Grid Width="13"
-                      Height="13"
+                <Grid Width="17"
+                      Height="17"
                       Background="Transparent"
-                      Margin="-6.5, -6.5, 0, 0"
+                      Margin="-8.5, -8.5, 0, 0"
+                      MouseEnter="DataPointMouseEnter"
+                      MouseLeave="DataPointMouseLeave"
                       ToolTip="Tooltip">
                     <Ellipse Width="5"
                              Height="5"
@@ -36,13 +47,16 @@
                       X2="{Binding X2}"
                       Y2="{Binding Y2}"
                       Stroke="{StaticResource LineColor}"
-                      StrokeThickness="2"/>
+                      StrokeThickness="2"
+                      IsHitTestVisible="False"/>
             </DataTemplate>
 
             <DataTemplate x:Key="GridLineTemplate">
 
                 <Grid Height="20"
-                      Margin="0, 15, 0, 0">
+                      Margin="0, 15, 0, 0"
+                      Visibility="{Binding DataContext.SelectedDataPoint, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}},
+                                                                       Converter={StaticResource NullVisibleConverter}}">
                     <TextBlock Text="{Binding Label}"
                                Width="{Binding DataContext.AxisMargin, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
                                HorizontalAlignment="Left"
@@ -58,6 +72,47 @@
                           StrokeDashArray="0.7, 5"
                           StrokeThickness="0.7"/>
                 </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="CursorsTemplate">
+                <Canvas>
+                    <Line x:Name="VerticalCursor" 
+                          X1="{Binding X}"
+                          Y1="{Binding Y}"
+                          X2="{Binding X}"
+                          Y2="{Binding DataContext.XAxisPosition, RelativeSource={RelativeSource AncestorType={x:Type ContentControl}}}"
+                          Stroke="{StaticResource LegendColor}"
+                          StrokeThickness="1"
+                          StrokeDashArray="10, 5"/>
+                    <Line x:Name="HorizontalCursor" 
+                          X1="{Binding DataContext.AxisMargin, RelativeSource={RelativeSource AncestorType={x:Type ContentControl}}}"
+                          Y1="{Binding Y}"
+                          X2="{Binding X}"
+                          Y2="{Binding Y}"
+                          Stroke="{StaticResource LegendColor}"
+                          StrokeThickness="1"
+                          StrokeDashArray="10, 5"/>
+                    <TextBlock Text="{Binding ValueLabel}"
+                               Height="20"
+                               Width="{Binding DataContext.AxisMargin, RelativeSource={RelativeSource AncestorType={x:Type ContentControl}}}"
+                               Canvas.Left="0"
+                               Canvas.Top="{Binding Y}"
+                               Margin="0, -10, 0, 0"
+                               Padding="10, 0"
+                               TextAlignment="Right"
+                               VerticalAlignment="Center"
+                               Foreground="{StaticResource LegendColor}"/>
+                    <TextBlock Text="{Binding DomainLabel}"
+                               Height="30"
+                               Width="100"
+                               Canvas.Left="{Binding X}"
+                               Canvas.Top="{Binding DataContext.XAxisPosition, RelativeSource={RelativeSource AncestorType={x:Type ContentControl}}}"
+                               Margin="-50, 0, 0, 0"
+                               Padding="0, 5"
+                               TextAlignment="Center"
+                               VerticalAlignment="Top"
+                               Foreground="{StaticResource LegendColor}"/>
+                </Canvas>
             </DataTemplate>
 
             <local:DrawableTemplateSelector x:Key="DrawableTemplateSelector" 
@@ -84,6 +139,8 @@
                 Y2="{Binding XAxisPosition}"
                 Stroke="{StaticResource LegendColor}"
                 StrokeThickness="1"/>
+        
+        <!-- Horizontal grid lines -->
         <ItemsControl ItemsSource="{Binding GridLines}"
                       HorizontalAlignment="Stretch"
                       VerticalAlignment="Stretch"
@@ -100,7 +157,13 @@
                 </Style>
             </ItemsControl.ItemContainerStyle>
         </ItemsControl>
+        
+        <!-- Cursors -->
+        <ContentControl Content="{Binding SelectedDataPoint}"
+                        ContentTemplate="{StaticResource CursorsTemplate}"
+                        Visibility="{Binding SelectedDataPoint, Converter={StaticResource NullCollapsedConverter}}"/>
 
+        <!-- Data -->
         <ItemsControl ItemsSource="{Binding Drawables}"
                       HorizontalAlignment="Stretch"
                       VerticalAlignment="Stretch"
