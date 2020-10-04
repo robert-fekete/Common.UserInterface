@@ -7,6 +7,8 @@
              mc:Ignorable="d" >
     <Grid x:Name="Root">
         <base:ChartBase x:Name="chartBase"
-                        Drawables="{Binding Drawables}"/>
+                        Drawables="{Binding Drawables}"
+                        DomainDataTransformer="{Binding DomainDataTransformer}"
+                        ValueDataTransformer="{Binding ValueDataTransformer}"/>
     </Grid>
 </UserControl>

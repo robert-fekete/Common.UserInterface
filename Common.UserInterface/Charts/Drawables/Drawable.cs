@@ -30,7 +30,7 @@ namespace Common.UserInterface.Charts.Drawables
             {
                 OnYAxisChanged();
             }
-            if (e.PropertyName == nameof(ChartBase.CanvasMaxX))
+            if (e.PropertyName == nameof(ChartBase.ViewportMaxX))
             {
                 OnXAxisChanged();
             }
