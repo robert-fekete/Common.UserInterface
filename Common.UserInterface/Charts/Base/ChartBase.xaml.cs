@@ -39,8 +39,6 @@ namespace Common.UserInterface.Charts.Base
         public double XAxisPosition => ControlHeight - AxisMargin;
         public double YAxisEnd => ControlHeight - SmallMargin;
         public Thickness CanvasMargin => new Thickness(AxisMargin + SmallMargin, SmallMargin, SmallMargin, AxisMargin + SmallMargin);
-        // TODO: Bug: Grid for tooltip is at the bottom right part, not centered
-        public double PointRadius { get; } = 13;
         public double ViewportMaxY => ChartCanvas.ActualHeight;
         public double ViewportMinY => 0;
         public double ViewportMaxX => ChartCanvas.ActualWidth;
