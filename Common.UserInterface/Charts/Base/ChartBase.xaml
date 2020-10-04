@@ -1,9 +1,9 @@
-﻿<UserControl x:Class="Common.UserInterface.Charts.ChartBase"
+﻿<UserControl x:Class="Common.UserInterface.Charts.Base.ChartBase"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:Common.UserInterface.Charts"
+             xmlns:local="clr-namespace:Common.UserInterface.Charts.Base"
              xmlns:themes="clr-namespace:Common.UserInterface.Themes"
              x:ClassModifier="internal"
              mc:Ignorable="d">
@@ -23,9 +23,25 @@
                       ToolTip="Tooltip">
                     <Ellipse Width="5"
                              Height="5"
+                             Margin="-2.5, -2.5, 0, 0"
+                             HorizontalAlignment="Left"
+                             VerticalAlignment="Top"
                              Fill="{StaticResource LineColor}"/>
                 </Grid>
             </DataTemplate>
+
+            <DataTemplate x:Key="LineTemplate">
+                <Line X1="{Binding X1}"
+                      Y1="{Binding Y1}"
+                      X2="{Binding X2}"
+                      Y2="{Binding Y2}"
+                      Stroke="{StaticResource LineColor}"
+                      StrokeThickness="2"/>
+            </DataTemplate>
+
+            <local:DrawableTemplateSelector x:Key="DrawableTemplateSelector" 
+                                            PointTemplate="{StaticResource PointTemplate}"
+                                            LineTemplate="{StaticResource LineTemplate}"/>
         </ResourceDictionary>
     </UserControl.Resources>
     <!--<Viewbox Stretch="Uniform"
@@ -50,7 +66,7 @@
     <ItemsControl ItemsSource="{Binding Drawables}"
                   HorizontalAlignment="Stretch"
                   VerticalAlignment="Stretch"
-                  ItemTemplate="{StaticResource PointTemplate}"
+                  ItemTemplateSelector="{StaticResource DrawableTemplateSelector}"
                   Margin="{Binding CanvasMargin}"
                   x:Name="ChartCanvas">
         <ItemsControl.ItemsPanel>

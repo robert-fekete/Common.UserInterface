@@ -1,11 +1,10 @@
 ﻿using Common.UserInterface.Charts.Drawables;
-using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace Common.UserInterface.Charts
+namespace Common.UserInterface.Charts.Base
 {
     /// <summary>
     /// Interaction logic for LineChart.xaml
@@ -29,7 +28,7 @@ namespace Common.UserInterface.Charts
         public double XAxisEnd => ControlWidth;
         public double XAxisPosition => ControlHeight - AxisMargin;
         public double YAxisEnd => ControlHeight - SmallMargin;
-        public Thickness CanvasMargin => new Thickness(AxisMargin, SmallMargin, SmallMargin, AxisMargin);
+        public Thickness CanvasMargin => new Thickness(AxisMargin + SmallMargin, SmallMargin, SmallMargin, AxisMargin + SmallMargin);
         public double CanvasMaxY => ChartCanvas.ActualHeight;
         public double CanvasMinY => 0;
         public double CanvasMinX => 0;
@@ -62,7 +61,7 @@ namespace Common.UserInterface.Charts
         internal double ScaleX(double value)
         {
             var ratio = (value - MinX) / (MaxX - MinX);
-            var scaledValue = ratio * (CanvasMaxX - CanvasMinX) + CanvasMinX - PointRadius / 2;
+            var scaledValue = ratio * (CanvasMaxX - CanvasMinX) + CanvasMinX;
 
             return scaledValue;
         }
@@ -70,7 +69,7 @@ namespace Common.UserInterface.Charts
         internal double ScaleY(double value)
         {
             var ratio = (value - MinY) / (MaxY - MinY);
-            var scaledValue = CanvasMaxY - PointRadius / 2 - ratio * (CanvasMaxY - CanvasMinY);
+            var scaledValue = CanvasMaxY - ratio * (CanvasMaxY - CanvasMinY);
 
             return scaledValue;
         }
