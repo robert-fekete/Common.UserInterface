@@ -48,7 +48,7 @@
              HorizontalAlignment="Left"
              VerticalAlignment="Top">-->
     <Grid x:Name="Root"
-            Background="#1100FF00">
+          Background="#1100FF00">
         <Line x:Name="YAxis" 
                 X1="{Binding AxisMargin}"
                 Y1="0"
@@ -63,14 +63,14 @@
                 Y2="{Binding XAxisPosition}"
                 Stroke="{StaticResource LegendColor}"
                 StrokeThickness="1"/>
-    <ItemsControl ItemsSource="{Binding Drawables}"
-                  HorizontalAlignment="Stretch"
-                  VerticalAlignment="Stretch"
-                  ItemTemplateSelector="{StaticResource DrawableTemplateSelector}"
-                  Margin="{Binding CanvasMargin}"
-                  x:Name="ChartCanvas">
-        <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
+        <ItemsControl ItemsSource="{Binding Drawables}"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch"
+                      ItemTemplateSelector="{StaticResource DrawableTemplateSelector}"
+                      Margin="{Binding CanvasMargin}"
+                      x:Name="ChartCanvas">
+            <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
                     <Canvas Background="#2200FF00"/>
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
