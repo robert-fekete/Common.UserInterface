@@ -27,7 +27,10 @@ namespace Common.UserInterface.Charts.Base
             Root.DataContext = this;
             ChartCanvas.SizeChanged += Redraw;
         }
-        
+
+        public bool IsDataPresent => Drawables != null && DomainDataTransformer != null && ValueDataTransformer != null;
+        public List<DrawableGridLine> GridLines { get; set; } = new List<DrawableGridLine>();
+        public double GridLineGap => 100;
         public double AxisMargin => 50;
         public double SmallMargin => 25;
         public double ControlWidth => ActualWidth;
@@ -36,15 +39,16 @@ namespace Common.UserInterface.Charts.Base
         public double XAxisPosition => ControlHeight - AxisMargin;
         public double YAxisEnd => ControlHeight - SmallMargin;
         public Thickness CanvasMargin => new Thickness(AxisMargin + SmallMargin, SmallMargin, SmallMargin, AxisMargin + SmallMargin);
+        // TODO: Bug: Grid for tooltip is at the bottom right part, not centered
         public double PointRadius { get; } = 13;
         public double ViewportMaxY => ChartCanvas.ActualHeight;
         public double ViewportMinY => 0;
         public double ViewportMaxX => ChartCanvas.ActualWidth;
         public double ViewportMinX => 0;
-        public double NormalizedMaxY => ValueDataTransformer?.NormalizedMaxValue ?? 0;
-        public double NormalizedMinY { get; } = 0;
-        public double NormalizedMaxX => DomainDataTransformer?.NormalizedMaxValue ?? 0;
-        public double NormalizedMinX { get; } = 0;
+        public int NormalizedMaxY => ValueDataTransformer?.NormalizedMaxValue ?? 0;
+        public int NormalizedMinY { get; } = 0;
+        public int NormalizedMaxX => DomainDataTransformer?.NormalizedMaxValue ?? 0;
+        public int NormalizedMinX { get; } = 0;
                
         public IEnumerable<Drawable> Drawables
         {
@@ -81,7 +85,7 @@ namespace Common.UserInterface.Charts.Base
                 return;
             }
 
-            if (chartBase.Drawables is null || chartBase.DomainDataTransformer is null || chartBase.ValueDataTransformer is null)
+            if (!chartBase.IsDataPresent)
             {
                 return;
             }
@@ -93,7 +97,7 @@ namespace Common.UserInterface.Charts.Base
 
         internal double ScaleX(double value)
         {
-            var ratio = (value - NormalizedMinX) / (NormalizedMaxX - NormalizedMinX);
+            var ratio = (value - NormalizedMinX) / (double)(NormalizedMaxX - NormalizedMinX);
             var scaledValue = ratio * (ViewportMaxX - ViewportMinX) + ViewportMinX;
 
             return scaledValue;
@@ -101,7 +105,7 @@ namespace Common.UserInterface.Charts.Base
 
         internal double ScaleY(double value)
         {
-            var ratio = (value - NormalizedMinY) / (NormalizedMaxY - NormalizedMinY);
+            var ratio = (value - NormalizedMinY) / (double)(NormalizedMaxY - NormalizedMinY);
             var scaledValue = ViewportMaxY - ratio * (ViewportMaxY - ViewportMinY);
 
             return scaledValue;
@@ -109,11 +113,41 @@ namespace Common.UserInterface.Charts.Base
 
         private void Redraw(object sender, SizeChangedEventArgs? e)
         {
+            if (!IsDataPresent)
+            {
+                return;
+            }
+
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(XAxisEnd)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(YAxisEnd)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(XAxisPosition)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ViewportMaxX)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Drawables)));
+            RedrawGrid();
+        }
+
+        private void RedrawGrid()
+        {
+            var numberOfLines = (int)(ViewportMaxY - ViewportMinY) / (int)GridLineGap;
+            if (GridLines.Count == numberOfLines)
+            {
+                return;
+            }
+
+
+            var gridLines = new List<DrawableGridLine>();
+
+            if (numberOfLines > 0)
+            {
+                var normalizedGapSize = (NormalizedMaxY + 10 - NormalizedMinY) / numberOfLines;
+                for (int y = NormalizedMinY; y < NormalizedMaxY + 10; y += normalizedGapSize)
+                {
+                    var gridLine = new DrawableGridLine(y, ValueDataTransformer.GetLabel(y), this);
+                    gridLines.Add(gridLine);
+                }
+            }
+            GridLines = gridLines;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(GridLines)));
         }
 
         private void OnPropertyChanged(string propertyName)

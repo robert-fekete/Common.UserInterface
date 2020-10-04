@@ -2,6 +2,7 @@
 
 namespace Common.UserInterface.Charts.Drawables
 {
+    // TODO: Maybe make input paramters (x, y) integer and make ScaleX/ScaleY take integers
     class DrawablePoint : Drawable
     {
         private readonly double x;

@@ -16,8 +16,8 @@ namespace Common.UserInterface.Charts.Drawables
             chartBase.PropertyChanged += SizeChanged;
         }
 
-        protected abstract void OnXAxisChanged();
-        protected abstract void OnYAxisChanged();
+        protected virtual void OnXAxisChanged() { }
+        protected virtual void OnYAxisChanged() { }
 
         protected void OnPropertyChanged(string propertyName)
         {
