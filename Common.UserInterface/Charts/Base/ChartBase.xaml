@@ -7,7 +7,8 @@
              xmlns:themes="clr-namespace:Common.UserInterface.Themes"
              xmlns:converters="clr-namespace:Common.UserInterface.Converters"
              x:ClassModifier="internal"
-             mc:Ignorable="d">
+             mc:Ignorable="d"
+             x:Name="UserControl">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -15,7 +16,6 @@
             </ResourceDictionary.MergedDictionaries>
 
             <SolidColorBrush x:Key="LegendColor" Color="{StaticResource ForegroundColor}"/>
-            <SolidColorBrush x:Key="LineColor" Color="{StaticResource ThemeColor}"/>
 
             <converters:NullToVisibilityConverter x:Key="NullCollapsedConverter"
                                                   NotNullVisibility="Visible"
@@ -36,7 +36,7 @@
                              Height="5"
                              HorizontalAlignment="Center"
                              VerticalAlignment="Center"
-                             Fill="{StaticResource LineColor}"/>
+                             Fill="{Binding ChartBrush, ElementName=UserControl}"/>
                 </Grid>
             </DataTemplate>
 
@@ -45,7 +45,7 @@
                       Y1="{Binding Y1}"
                       X2="{Binding X2}"
                       Y2="{Binding Y2}"
-                      Stroke="{StaticResource LineColor}"
+                      Stroke="{Binding ChartBrush, ElementName=UserControl}"
                       StrokeThickness="2"
                       IsHitTestVisible="False"/>
             </DataTemplate>
@@ -140,7 +140,7 @@
                                             LineTemplate="{StaticResource LineTemplate}"/>
         </ResourceDictionary>
     </UserControl.Resources>
-    <Grid x:Name="Root"><!-- Background="#1100FF00" -->
+    <Grid DataContext="{Binding ElementName=UserControl}"><!-- Background="#1100FF00" -->
         <Line x:Name="XAxis"
                 X1="25"
                 Y1="{Binding XAxisPosition}"

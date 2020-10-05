@@ -21,6 +21,12 @@
 
             <StaticResource x:Key="ReadOnlyForegroundColor" ResourceKey="BaseColor5"/>
             <StaticResource x:Key="DisabledForegroundColor" ResourceKey="BaseColor4"/>
+
+            <Color x:Key="BlueChartColor">#b7caff</Color>
+            <Color x:Key="GreenChartColor">#b7ffec</Color>
+            <Color x:Key="YellowChartColor">#FFECB7</Color>
+            <Color x:Key="PurpleChartColor">#c8b7ff</Color>
+            <Color x:Key="RedChartColor">#ffb7ca</Color>
         </ResourceDictionary>
     </ResourceDictionary.MergedDictionaries>
 

@@ -9,6 +9,7 @@
         <base:ChartBase x:Name="chartBase"
                         Drawables="{Binding Drawables}"
                         DomainDataTransformer="{Binding DomainDataTransformer}"
-                        ValueDataTransformer="{Binding ValueDataTransformer}"/>
+                        ValueDataTransformer="{Binding ValueDataTransformer}"
+                        ChartBrush="{Binding ChartBrush}"/>
     </Grid>
 </UserControl>

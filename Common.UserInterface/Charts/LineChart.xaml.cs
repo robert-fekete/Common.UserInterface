@@ -6,6 +6,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace Common.UserInterface.Charts
 {
@@ -52,6 +53,15 @@ namespace Common.UserInterface.Charts
 
         public static readonly DependencyProperty ValueDataTransformerProperty =
             DependencyProperty.Register(nameof(ValueDataTransformer), typeof(IDataTransformer), typeof(LineChart), new PropertyMetadata(null, OnDataChanged));
+
+        public Brush ChartBrush
+        {
+            get { return (Brush)GetValue(ChartBrushProperty); }
+            set { SetValue(ChartBrushProperty, value); }
+        }
+
+        public static readonly DependencyProperty ChartBrushProperty =
+            DependencyProperty.Register(nameof(ChartBrush), typeof(Brush), typeof(LineChart), new PropertyMetadata(Brushes.Black));
 
         #endregion
 

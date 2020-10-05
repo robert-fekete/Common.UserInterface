@@ -1,11 +1,11 @@
 ﻿using Common.UserInterface.Charts.DataTransformers;
 using Common.UserInterface.Charts.Drawables;
-using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace Common.UserInterface.Charts.Base
 {
@@ -26,7 +26,6 @@ namespace Common.UserInterface.Charts.Base
         {
             InitializeComponent();
 
-            Root.DataContext = this;
             ChartCanvas.SizeChanged += Redraw;
         }
 
@@ -79,7 +78,15 @@ namespace Common.UserInterface.Charts.Base
         public static readonly DependencyProperty ValueDataTransformerProperty =
             DependencyProperty.Register(nameof(ValueDataTransformer), typeof(IDataTransformer), typeof(ChartBase), new PropertyMetadata(null, OnDrawablesChanged));
 
+        public Brush ChartBrush
+        {
+            get { return (Brush)GetValue(ChartBrushProperty); }
+            set { SetValue(ChartBrushProperty, value); }
+        }
 
+        public static readonly DependencyProperty ChartBrushProperty =
+            DependencyProperty.Register(nameof(ChartBrush), typeof(Brush), typeof(ChartBase), new PropertyMetadata(Brushes.Black));
+               
         private static void OnDrawablesChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             if(!(d is ChartBase chartBase))
