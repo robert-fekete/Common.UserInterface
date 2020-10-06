@@ -16,7 +16,7 @@
 
         public int NormalizedMaxValue => GetNormalizedValue(maxDataValue);
 
-        public string GetLabel(int normalizedValue) => GetDataValue(normalizedValue).ToString();
+        public string GetLabel(int normalizedValue) => GetDataValue(normalizedValue).ToString("#,##0");
 
         public int GetNormalizedValue(object dataValue) => (int)dataValue - offset;
 
