@@ -59,7 +59,7 @@
                     <TextBlock Text="{Binding Label}"
                                Width="{Binding DataContext.AxisMargin, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
                                HorizontalAlignment="Left"
-                               Padding="10, 0"
+                               Padding="0, 0, 10, 0"
                                VerticalAlignment="Center"
                                TextAlignment="Right"
                                Foreground="{StaticResource LegendColor}"/>
@@ -117,8 +117,8 @@
                                Width="{Binding DataContext.AxisMargin, RelativeSource={RelativeSource AncestorType={x:Type ContentControl}}}"
                                Canvas.Left="0"
                                Canvas.Top="{Binding Y}"
-                               Margin="0, -10, 0, 0"
-                               Padding="10, 0"
+                               Margin="0, -8, 0, 0"
+                               Padding="0, 0, 10, 0"
                                TextAlignment="Right"
                                VerticalAlignment="Center"
                                Foreground="{StaticResource LegendColor}"/>
