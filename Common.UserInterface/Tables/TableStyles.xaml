@@ -229,7 +229,7 @@
         <Setter Property="FontSize" Value="15" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="RowDetailsVisibilityMode" Value="Collapsed" />
-        <Setter Property="ScrollViewer.CanContentScroll" Value="true" />
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
         <Setter Property="ScrollViewer.PanningMode" Value="Both" />
         <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource BorderColor}"/>
         <Setter Property="GridLinesVisibility" Value="Horizontal"/>
@@ -307,6 +307,13 @@
                                                                        RelativeSource={RelativeSource TemplatedParent}}"/>
                                         </Grid>
                                     </Grid>
+                                    <ControlTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding Path=(tables:DataGridAttachedBehaviors.DisableScrolling), 
+                                                                       RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" Value="True">
+                                            <Setter TargetName="PART_VerticalScrollBar" Property="Visibility" Value="Collapsed"/>
+                                            <Setter TargetName="PART_HorizontalScrollBar" Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </ControlTemplate.Triggers>
                                 </ControlTemplate>
                             </ScrollViewer.Template>
                             <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
@@ -316,10 +323,8 @@
             </Setter.Value>
         </Setter>
         <Style.Triggers>
-            <Trigger Property="IsGrouping"
-             Value="true">
-                <Setter Property="ScrollViewer.CanContentScroll"
-              Value="false" />
+            <Trigger Property="IsGrouping" Value="true">
+                <Setter Property="ScrollViewer.CanContentScroll" Value="false" />
             </Trigger>
         </Style.Triggers>
     </Style>
