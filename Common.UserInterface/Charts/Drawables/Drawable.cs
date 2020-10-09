@@ -26,6 +26,13 @@ namespace Common.UserInterface.Charts.Drawables
 
         private void SizeChanged(object sender, PropertyChangedEventArgs e)
         {
+            if (e.PropertyName == nameof(ChartBase.Drawables))
+            {
+                OnXAxisChanged();
+                OnYAxisChanged();
+                return;
+            }
+
             if (e.PropertyName == nameof(ChartBase.XAxisPosition))
             {
                 OnYAxisChanged();

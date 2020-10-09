@@ -102,6 +102,11 @@ namespace Common.UserInterface.Charts.Base
 
             chartBase.OnPropertyChanged(nameof(DomainDataTransformer));
             chartBase.OnPropertyChanged(nameof(ValueDataTransformer));
+
+            // Clear the grid lines so they get re-calculated when redrawn
+            chartBase.HorizontalGridLines.Clear();
+            chartBase.VerticalGridLines.Clear();
+
             chartBase.Redraw(chartBase, null);
         }
 
