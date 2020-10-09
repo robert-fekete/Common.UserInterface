@@ -87,21 +87,17 @@ namespace Common.UserInterface.Charts
 
             var drawables = new List<Drawable>();
 
-            var first = ItemSource.First();
-            drawables.Add(new DrawablePoint(DomainDataTransformer.GetNormalizedValue(first.X),
-                                            ValueDataTransformer.GetNormalizedValue(first.Y),
-                                            chartBase));
+            var sortedNormalized = ItemSource.Select<(object X, object Y), (int X, int Y)>(p => (DomainDataTransformer.GetNormalizedValue(p.X), 
+                                                                                                 ValueDataTransformer.GetNormalizedValue(p.Y)))
+                                             .OrderBy(p => p.X);
+
+            var first = sortedNormalized.First();
+            drawables.Add(new DrawablePoint(first.X, first.Y, chartBase));
             var prev = first;
-            foreach (var dataPoint in ItemSource.Skip(1))
+            foreach (var dataPoint in sortedNormalized.Skip(1))
             {
-                drawables.Add(new DrawablePoint(DomainDataTransformer.GetNormalizedValue(dataPoint.X),
-                                                ValueDataTransformer.GetNormalizedValue(dataPoint.Y),
-                                                chartBase));
-                drawables.Add(new DrawableLine(DomainDataTransformer.GetNormalizedValue(prev.X),
-                                               ValueDataTransformer.GetNormalizedValue(prev.Y),
-                                               DomainDataTransformer.GetNormalizedValue(dataPoint.X),
-                                               ValueDataTransformer.GetNormalizedValue(dataPoint.Y),
-                                               chartBase));
+                drawables.Add(new DrawablePoint(dataPoint.X, dataPoint.Y, chartBase));
+                drawables.Add(new DrawableLine(prev.X, prev.Y, dataPoint.X, dataPoint.Y, chartBase));
 
                 prev = dataPoint;
             }
