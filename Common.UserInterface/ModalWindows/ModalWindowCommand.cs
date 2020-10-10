@@ -1,14 +1,16 @@
 ﻿using System;
-using System.ComponentModel;
 using System.Windows;
-using System.Windows.Data;
 using System.Windows.Input;
 
 namespace Common.UserInterface.ModalWindows
 {
     public class ModalWindowCommand : Freezable, ICommand
     {
-        public event EventHandler? CanExecuteChanged;
+        public event EventHandler? CanExecuteChanged
+        {
+            add { }
+            remove { }
+        }
 
         public string Title
         {
