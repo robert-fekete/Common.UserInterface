@@ -2,6 +2,7 @@
 using Common.UserInterface.Log;
 using System;
 using System.ComponentModel;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Common.UserInterface.Async
@@ -23,7 +24,7 @@ namespace Common.UserInterface.Async
         public string LoadingMessage { get; private set; }
         public LoggerViewModel LoggerViewModel { get; }
 
-        public async Task StartOperationAsync(Task operation, string loadingMessage)
+        public async Task StartOperationAsync(Task operation, string loadingMessage, CancellationToken cancellationToken)
         {
             if (Operation != null && !Operation.IsCompleted)
             {
@@ -36,7 +37,7 @@ namespace Common.UserInterface.Async
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(LoadingMessage)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Operation)));
 
-            await Operation.RunAsync();
+            await Operation.RunAsync(cancellationToken);
         }
     }
 }

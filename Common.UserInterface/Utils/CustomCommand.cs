@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using Common.Primitives.Log;
@@ -51,7 +52,7 @@ namespace Common.UserInterface.Utils
             }
             catch (Exception ex)
             {
-                logger?.LogErrorAsync("Async execution of the command failed.", ex);
+                logger?.LogErrorAsync("Async execution of the command failed.", ex, CancellationToken.None);
             }
         }
 

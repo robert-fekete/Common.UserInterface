@@ -2,6 +2,7 @@
 using Common.UserInterface.Log;
 using System;
 using System.ComponentModel;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Common.UserInterface.Async
@@ -47,7 +48,7 @@ namespace Common.UserInterface.Async
 
         // public bool IsCanceled => internalTask.IsCanceled;
 
-        public async Task RunAsync()
+        public async Task RunAsync(CancellationToken cancellationToken)
         {
             if (!internalTask.IsCompleted)
             {
@@ -57,16 +58,16 @@ namespace Common.UserInterface.Async
                 }
                 catch (Exception ex)
                 {
-                    await logger.LogErrorAsync($"Something went wrong while executing {nameof(NotifyTaskCompletion)}", ex);
+                    await logger.LogErrorAsync($"Something went wrong while executing {nameof(NotifyTaskCompletion)}", ex, cancellationToken);
                 }
             }
 
-            await NotifyChange(internalTask);
+            await NotifyChange(internalTask, cancellationToken);
         }
 
-        private async Task NotifyChange(Task task)
+        private async Task NotifyChange(Task task, CancellationToken cancellationToken)
         {
-            await logger.LogDebugAsync($"{nameof(NotifyTaskCompletion)} finished.");
+            await logger.LogDebugAsync($"{nameof(NotifyTaskCompletion)} finished.", cancellationToken);
             var propertyChanged = PropertyChanged;
 
             propertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsCompleted)));
