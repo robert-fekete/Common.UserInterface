@@ -35,6 +35,7 @@ namespace Common.UserInterface.SplashScreen
 
                 mainWindow.Show();
                 Close();
+                return;
             }
             catch (TaskCanceledException)
             {
