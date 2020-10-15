@@ -33,7 +33,7 @@ namespace Common.UserInterface.ModalWindows
 
         private void UpdateOkButtonState(object sender, PropertyChangedEventArgs e)
         {
-            OkButton.IsEnabled = validatable!.IsValid(out var m);
+            OkButton.IsEnabled = validatable!.IsValid(out var _);
         }
 
         private void InitializeButtons(ButtonTypes buttonType)

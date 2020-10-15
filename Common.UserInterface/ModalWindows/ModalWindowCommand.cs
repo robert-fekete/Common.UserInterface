@@ -69,6 +69,11 @@ namespace Common.UserInterface.ModalWindows
                     CancelCommand.Execute(Content);
                 }
             }
+
+            if (Content is IResettable resettable)
+            {
+                resettable.Reset();
+            }
         }
 
         protected override Freezable CreateInstanceCore()
