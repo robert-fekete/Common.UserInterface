@@ -240,7 +240,7 @@ namespace Common.UserInterface.Charts.Base
 
             if (Keyboard.Modifiers != ModifierKeys.Control)
             {
-                return;
+                //return;
             }
 
             var valueLabel = ValueDataTransformer.GetLabel(point.NormalizedY);
