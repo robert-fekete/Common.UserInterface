@@ -8,6 +8,12 @@
   <PropertyGroup>
     <LangVersion>8.0</LangVersion>
     <Nullable>enable</Nullable>
+    <Version>1.0.1</Version>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <Authors>robert-fekete</Authors>
+    <Description>A common package for UI</Description>
+    <RepositoryUrl>https://github.com/robert-fekete/Common</RepositoryUrl>
+    <PackageId>RF.Common.UserInterface</PackageId>
   </PropertyGroup>
 
   <ItemGroup>
