@@ -85,9 +85,7 @@
                             <ContentControl Margin="{Binding SelectedItem.IsNestedMenu, 
                                                         RelativeSource={RelativeSource Mode=TemplatedParent},
                                                         Converter={StaticResource BooleanToMarginConverter}}"
-                                            Content="{Binding SelectedItem.Data, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-                                            ContentTemplateSelector="{Binding Path=(menus:MenuDependencyProperties.ContentTemplateSelector), 
-                                                                        RelativeSource={RelativeSource Mode=TemplatedParent}}">
+                                            Content="{Binding SelectedItem.Data, RelativeSource={RelativeSource Mode=TemplatedParent}}">
                             </ContentControl>
                         </Grid>
                     </Grid>
