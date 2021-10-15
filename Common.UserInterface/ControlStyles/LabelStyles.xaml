@@ -4,6 +4,7 @@
 
     <ResourceDictionary.MergedDictionaries>
         <themes:ThemeResourceDictionary />
+        <ResourceDictionary Source="SymbolStyles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
     <SolidColorBrush x:Key="ForegroundBrush" Color="{StaticResource ForegroundColor}"/>
@@ -12,5 +13,20 @@
         <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
         <Setter Property="FontSize" Value="15" />
         <Setter Property="Margin" Value="10" />
+    </Style>
+    
+    <Style x:Key="ErrorLabelStyle" BasedOn="{StaticResource DefaultLabelStyle}" TargetType="{x:Type Label}">
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource ErrorSymbol}" 
+                              Width="15" 
+                              Margin="0, 0, 10, 0"/>
+                        <ContentPresenter Content="{TemplateBinding Content}" />
+                    </StackPanel>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 </ResourceDictionary>
