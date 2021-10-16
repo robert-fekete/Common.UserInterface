@@ -12,8 +12,8 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <themes:ThemeResourceDictionary/>
-                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
-                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
+                <ResourceDictionary Source="../ControlStyles/LabelStyles.xaml"/>
+                <ResourceDictionary Source="..//ControlStyles/ButtonStyles.xaml"/>
 
                 <ResourceDictionary>
                     <SolidColorBrush x:Key="MessageBoxBorderBrush" Color="{StaticResource ThemeColor}"/>

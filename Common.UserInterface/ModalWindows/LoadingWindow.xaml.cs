@@ -24,8 +24,16 @@ namespace Common.UserInterface.ModalWindows
         {
             this.task = task;
             ShowDialog();
-            
+
             return await task;
+        }
+
+        public async Task ShowDialogAsync(Task task)
+        {
+            this.task = task;
+            ShowDialog();
+
+            await task;
         }
 
         private async void OnLoaded(object sender, RoutedEventArgs e)
