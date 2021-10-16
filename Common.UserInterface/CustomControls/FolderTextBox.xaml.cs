@@ -3,7 +3,7 @@ using System.IO;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace Common.UserInterface.Controls
+namespace Common.UserInterface.CustomControls
 {
     /// <summary>
     /// Interaction logic for FolderTextBox.xaml
