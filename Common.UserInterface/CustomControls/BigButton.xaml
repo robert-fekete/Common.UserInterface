@@ -1,0 +1,65 @@
+﻿<Button x:Class="Common.UserInterface.CustomControls.BigButton"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:themes="clr-namespace:Common.UserInterface.Themes"
+        xmlns:local="clr-namespace:Common.UserInterface.CustomControls"
+        Style="{DynamicResource HomeButtonStyle}">
+    <Button.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <themes:ThemeResourceDictionary/>
+                <ResourceDictionary Source="../ControlStyles/ButtonStyles.xaml"/>
+                <ResourceDictionary Source="../ControlStyles/LabelStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <SolidColorBrush x:Key="DisabledForegroundBrush" Color="{StaticResource DisabledForegroundColor}"/>
+            <SolidColorBrush x:Key="HighlightForegroundBrush" Color="{StaticResource HighlightForegroundColor}"/>
+            <SolidColorBrush x:Key="ForegroundBrush" Color="{StaticResource ForegroundColor}"/>
+
+            <Style x:Key="HomeButtonStyle" BasedOn="{StaticResource DefaultButtonStyle}" TargetType="{x:Type Button}">
+                <Setter Property="Margin" Value="10, 0, 10, 10" />
+                <Setter Property="Height" Value="NaN" />
+            </Style>
+
+            <Style x:Key="ButtonLabelStyle" TargetType="{x:Type Label}">
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="20" />
+            </Style>
+            
+        </ResourceDictionary>
+    </Button.Resources>
+    <Button.Template>
+        <ControlTemplate TargetType="{x:Type local:BigButton}">
+            <Grid Background="{TemplateBinding Background}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70" />
+                    <ColumnDefinition Width="250" />
+                </Grid.ColumnDefinitions>
+                <Path x:Name="Path" 
+                      Data="{TemplateBinding IconSymbol}"
+                      Grid.Column="0"
+                      Stroke="{StaticResource ForegroundBrush}"
+                      Stretch="Uniform"
+                      StrokeThickness="1.5"
+                      Height="30"/>
+                <Label x:Name="Label" 
+                       Content="{TemplateBinding Content}"
+                       Grid.Column="1"
+                       Foreground="{StaticResource ForegroundBrush}"
+                       Style="{StaticResource ButtonLabelStyle}"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Label" Property="Foreground" Value="{StaticResource HighlightForegroundBrush}"/>
+                    <Setter TargetName="Path" Property="Stroke" Value="{StaticResource HighlightForegroundBrush}"/>
+                    <Setter Property="Cursor" Value="Hand"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter TargetName="Label" Property="Foreground" Value="{StaticResource DisabledForegroundBrush}"/>
+                    <Setter TargetName="Path" Property="Stroke" Value="{StaticResource DisabledForegroundBrush}"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+    </Button.Template>
+</Button>
