@@ -1,24 +1,35 @@
-﻿using System;
+﻿using Common.Primitives.Log;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
-using Common.Primitives.Log;
-using Common.UserInterface.Log;
 
 namespace Common.UserInterface.Utils
 {
     public class CustomCommand : ICommand
     {
         private EventHandler? canExecuteChanged;
-        private readonly Func<object, Task> action;
+        private readonly Func<object, Task>? asyncAction;
+        private readonly Action<object>? action;
         private readonly ILogger? logger;
         private readonly Predicate<object>? canExecute;
-        
-        public CustomCommand(Func<object, Task> action, ILogger? logger)
+
+        public CustomCommand(Func<object, Task> action, ILogger logger)
             : this(action, null, logger)
         { }
 
-        public CustomCommand(Func<object, Task> action, Predicate<object>? canExecute, ILogger? logger)
+        public CustomCommand(Func<object, Task> action, Predicate<object>? canExecute, ILogger logger)
+        {
+            asyncAction = action;
+            this.canExecute = canExecute;
+            this.logger = logger;
+        }
+
+        public CustomCommand(Action<object> action, ILogger logger)
+            : this(action, null, logger)
+        { }
+
+        public CustomCommand(Action<object> action, Predicate<object>? canExecute, ILogger logger)
         {
             this.action = action;
             this.canExecute = canExecute;
@@ -48,11 +59,13 @@ namespace Common.UserInterface.Utils
         {
             try
             {
-                await action(parameter);
+                // Only one of these is not null
+                action?.Invoke(parameter);
+                await (asyncAction?.Invoke(parameter) ?? Task.CompletedTask);
             }
             catch (Exception ex)
             {
-                logger?.LogErrorAsync("Async execution of the command failed.", ex, CancellationToken.None);
+                await (logger?.LogErrorAsync("Async execution of the command failed.", ex, CancellationToken.None) ?? Task.CompletedTask);
             }
         }
 

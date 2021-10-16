@@ -11,9 +11,9 @@ namespace Common.UserInterface.Log
     {
         private readonly ILoggerModel uiLogProvider;
 
-        public LoggerViewModel(ILoggerModel uiLogProvider)
+        public LoggerViewModel(ILoggerModel uiLogProvider, ILogger logger)
         {
-            OpenLogCommand = new CustomCommand(OpenLog, _ => IsPathProvided, null);
+            OpenLogCommand = new CustomCommand(OpenLog, _ => IsPathProvided, logger);
             this.uiLogProvider = uiLogProvider;
         }
 
