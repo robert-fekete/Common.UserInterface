@@ -15,6 +15,7 @@
             <SolidColorBrush x:Key="DisabledForegroundBrush" Color="{StaticResource DisabledForegroundColor}"/>
             <SolidColorBrush x:Key="HighlightForegroundBrush" Color="{StaticResource HighlightForegroundColor}"/>
             <SolidColorBrush x:Key="ForegroundBrush" Color="{StaticResource ForegroundColor}"/>
+            <SolidColorBrush x:Key="IconBrush" Color="{StaticResource ThemeColor}"/>
 
             <Style x:Key="HomeButtonStyle" BasedOn="{StaticResource DefaultButtonStyle}" TargetType="{x:Type Button}">
                 <Setter Property="Margin" Value="10, 0, 10, 10" />
@@ -39,7 +40,7 @@
                 <Path x:Name="Path" 
                       Data="{TemplateBinding IconSymbol}"
                       Grid.Column="0"
-                      Stroke="{StaticResource ForegroundBrush}"
+                      Stroke="{StaticResource IconBrush}"
                       Stretch="Uniform"
                       StrokeThickness="1.5"
                       Height="30"/>
