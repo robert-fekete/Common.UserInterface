@@ -1,0 +1,26 @@
+﻿using System;
+using System.ComponentModel;
+using System.Windows.Input;
+
+namespace Common.UserInterface.Wizards
+{
+    public interface IWizard
+    {
+        ICommand NextPageCommand { get; }
+        ICommand PreviousPageCommand { get; }
+        ICommand FinishCommand { get; }
+        ICommand CancelCommand { get; }
+        object CurrentContent { get; }
+        double Height { get; }
+        double Width { get; }
+        string? ErrorText { get; }
+        bool IsFirstPage { get; }
+        bool IsLastPage { get; }
+
+        event Action? Cancelled;
+        event Action? Finished;
+        event PropertyChangedEventHandler? PropertyChanged;
+
+        void Reset();
+    }
+}
