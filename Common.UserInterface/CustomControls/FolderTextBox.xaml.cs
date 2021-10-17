@@ -46,9 +46,10 @@ namespace Common.UserInterface.CustomControls
                     {
                         dialog.Filter = Filter;
                     }
-                    if (Directory.Exists(Text))
+                    var parentDir = Path.GetDirectoryName(Text);
+                    if (Directory.Exists(parentDir))
                     {
-                        dialog.InitialDirectory = Text;
+                        dialog.InitialDirectory = parentDir;
                     }
                     dialog.Title = Title;
                     dialog.Multiselect = MultiSelect;
