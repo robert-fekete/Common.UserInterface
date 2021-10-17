@@ -2,7 +2,8 @@
          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
          xmlns:themes="clr-namespace:Common.UserInterface.Themes"
-         HorizontalAlignment="Stretch">
+         HorizontalAlignment="Stretch"
+         VerticalAlignment="Top">
     <TextBox.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
