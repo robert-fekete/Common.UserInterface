@@ -31,6 +31,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListViewItem}">
                     <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource LabelSeparatorSymbolStyle}"/>
                         <Border Name="Border"
                                 VerticalAlignment="Center">
                             <Button x:Name="Content"
@@ -47,7 +48,6 @@
                                 </Button.Template>
                             </Button>
                         </Border>
-                        <Path Style="{StaticResource LabelSeparatorSymbolStyle}"/>
                     </StackPanel>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -69,7 +69,6 @@
                     <Label Style="{StaticResource NavigationLabelStyle}"
                            Content="{Binding Title}"/>
                 </Border>
-                <Path Style="{StaticResource LabelSeparatorSymbolStyle}"/>
 
                 <ListView ItemsSource="{Binding History}"
                           BorderBrush="Transparent"
