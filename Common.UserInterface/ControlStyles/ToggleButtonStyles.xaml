@@ -8,6 +8,7 @@
 
     <SolidColorBrush x:Key="ForegroundBrush" Color="{StaticResource ForegroundColor}"/>
     <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource ForegroundColor}"/>
+    <SolidColorBrush x:Key="HighlightBorderBrush" Color="{StaticResource HighlightForegroundColor}"/>
     <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BaseColor2}"/>
     <SolidColorBrush x:Key="HighlightBackgroundBrush" Color="{StaticResource ThemeColor}"/>
 
@@ -47,6 +48,8 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="Token" Property="HorizontalAlignment" Value="Right"/>
+                            <Setter TargetName="Token" Property="Background" Value="{StaticResource HighlightBorderBrush}"/>
+                            <Setter TargetName="Container" Property="BorderBrush" Value="{StaticResource HighlightBorderBrush}"/>
                             <Setter TargetName="Container" Property="Background" Value="{StaticResource HighlightBackgroundBrush}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
