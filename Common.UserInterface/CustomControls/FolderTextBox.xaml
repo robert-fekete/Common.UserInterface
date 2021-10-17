@@ -11,10 +11,8 @@
                 <ResourceDictionary Source="../ControlStyles/ButtonStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
-            <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource BaseColor1}"/>
-            <SolidColorBrush x:Key="ButtonBackground2" Color="{StaticResource BaseColor2}"/>
-            <SolidColorBrush x:Key="ButtonBackground3" Color="{StaticResource BaseColor3}"/>
-            <SolidColorBrush x:Key="ContentBackground" Color="{StaticResource BaseColor4}"/>
+            <SolidColorBrush x:Key="DisabledBackgroundBrush" Color="{StaticResource BaseColor3}"/>
+            <SolidColorBrush x:Key="DisabledForegroundBrush" Color="{StaticResource DisabledForegroundColor}"/>
             <SolidColorBrush x:Key="ForegroundBrush" Color="{StaticResource ForegroundColor}"/>
             <SolidColorBrush x:Key="HighlightForegroundBrush" Color="{StaticResource HighlightForegroundColor}"/>
             <SolidColorBrush x:Key="HighlightBrush" Color="{StaticResource ThemeColor}"/>
@@ -51,6 +49,7 @@
                         PreviewMouseDown="Button_MouseDown"
                         Style="{StaticResource DefaultButtonStyle}"
                         HorizontalAlignment="Stretch"
+                        IsEnabled="{TemplateBinding IsEnabled}"
                         Margin="0">
                     <Button.Template>
                         <ControlTemplate TargetType="{x:Type Button}">
@@ -64,6 +63,10 @@
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter Property="Foreground" Value="{StaticResource HighlightForegroundBrush}"/>
                                     <Setter Property="Cursor" Value="Hand"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Background" Value="{StaticResource DisabledBackgroundBrush}"/>
+                                    <Setter Property="Foreground" Value="{StaticResource DisabledForegroundBrush}"/>
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
