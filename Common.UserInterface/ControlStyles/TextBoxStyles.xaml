@@ -7,6 +7,8 @@
     </ResourceDictionary.MergedDictionaries>
 
     <SolidColorBrush x:Key="ForegroundBrush" Color="{StaticResource ForegroundColor}"/>
+    <SolidColorBrush x:Key="DisabledForegroundBrush" Color="{StaticResource DisabledForegroundColor}"/>
+    <SolidColorBrush x:Key="ReadOnlyForegroundBrush" Color="{StaticResource ReadOnlyForegroundColor}"/>
     <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BaseColor2}"/>
     
     <Style x:Key="DefaultTextBoxStyle" TargetType="{x:Type TextBox}">
@@ -18,5 +20,13 @@
         <Setter Property="FontSize" Value="15" />
         <Setter Property="BorderThickness"  Value="0" />
         <Setter Property="Padding" Value="6, 4, 6, 3" />
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{StaticResource DisabledForegroundBrush}" />
+            </Trigger>
+            <Trigger Property="IsReadOnly" Value="True">
+                <Setter Property="Foreground" Value="{StaticResource ReadOnlyForegroundBrush}" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 </ResourceDictionary>

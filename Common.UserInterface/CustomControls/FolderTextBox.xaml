@@ -43,7 +43,6 @@
                          HorizontalAlignment="Stretch"
                          IsReadOnly="True"
                          TextChanged="InternalTextBox_TextChanged"
-                         Foreground="{StaticResource ReadOnlyFontBrush}"
                          Margin="0"/>
                 <Button Grid.Column="1"
                         PreviewMouseDown="Button_MouseDown"
