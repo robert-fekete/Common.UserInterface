@@ -114,13 +114,16 @@ namespace Common.UserInterface.Wizards
         {
             var loadingDialog = new LoadingWindow("Executing wizard action");
             var task = ExecuteFinish(context);
-            await loadingDialog.ShowDialogAsync(task);
-            await logger.LogInfoAsync("New project wizard finished successfully", CancellationToken.None);
+            var result = await loadingDialog.ShowDialogAsync(task);
+            await logger.LogInfoAsync($"New project wizard finished with result: {result.Status}", CancellationToken.None);
+
+            var dialog = new ExecutionResultModalWindow(Title, result);
+            dialog.ShowDialog();
 
             Finished?.Invoke();
         }
 
-        protected abstract Task ExecuteFinish(TContext context);
+        protected abstract Task<ExecutionResult> ExecuteFinish(TContext context);
 
         private async Task Cancel(object arg)
         {

@@ -1,0 +1,90 @@
+﻿<windows:MyWindow x:Class="Common.UserInterface.ModalWindows.ExecutionResultModalWindow"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:theme="clr-namespace:Common.UserInterface.Themes"
+                  xmlns:windows="clr-namespace:Common.UserInterface.Windows"
+                  WindowStyle="SingleBorderWindow" 
+                  ResizeMode="NoResize"
+                  SizeToContent="Height"
+                  WindowStartupLocation="CenterOwner"
+                  BorderThickness="2"
+                  Style="{DynamicResource DefaultWindowStyle}"
+                  Width="400">
+    <windows:MyWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <theme:ThemeResourceDictionary/>
+                <ResourceDictionary Source="../ControlStyles\ButtonStyles.xaml"/>
+                <ResourceDictionary Source="../ControlStyles\SymbolStyles.xaml"/>
+                <ResourceDictionary Source="../ControlStyles\LabelStyles.xaml"/>
+                <ResourceDictionary Source="../Windows\WindowStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <SolidColorBrush x:Key="WindowBackground" Color="{StaticResource BaseColor4}"/>
+            <SolidColorBrush x:Key="WindowBorder" Color="{StaticResource ThemeColor}"/>
+        </ResourceDictionary>
+    </windows:MyWindow.Resources>
+    <Border Background="{StaticResource WindowBackground}">
+
+        <Grid Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="50" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="50"/>
+            </Grid.RowDefinitions>
+
+            <Path x:Name="SuccessSymbol"
+                  Style="{StaticResource SuccessSymbol}"
+                  Height="30"
+                  Width="30"
+                  Grid.Row="0"
+                  Grid.Column="0"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Left"
+                  Visibility="Collapsed"/>
+
+            <Path x:Name="WarningSymbol"
+                  Style="{StaticResource WarningSymbol}"
+                  Height="30"
+                  Width="30"
+                  Grid.Row="0"
+                  Grid.Column="0"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Left"
+                  Visibility="Collapsed"/>
+
+            <Path x:Name="ErrorSymbol"
+                  Style="{StaticResource ErrorSymbol}"
+                  Grid.Row="0"
+                  Grid.Column="0"
+                  Height="30"
+                  Width="30"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Left"
+                  Visibility="Collapsed"/>
+            
+            <TextBlock x:Name="Text"
+                       Grid.Column="1"
+                       Grid.Row="0"
+                       FontSize="16"
+                       Foreground="{StaticResource ForegroundBrush}"
+                       TextWrapping="Wrap"
+                       FontWeight="Medium"
+                       TextAlignment="Left"
+                       HorizontalAlignment="Center"/>
+
+            <Button x:Name="OkButton" 
+                    Content="Ok"
+                    Width="130"
+                    Grid.Row="1"
+                    Grid.ColumnSpan="2"
+                    Margin="10, 20, 10, 0"
+                    HorizontalAlignment="Center"
+                    Style="{StaticResource DefaultButtonStyle}"
+                    Click="OnOkClick"/>
+        </Grid>
+    </Border>
+    </windows:MyWindow>
