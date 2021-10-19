@@ -64,7 +64,7 @@
                             Command="{Binding PreviousPageCommand}"/>
                     <Button Content="Next"
                             Width="80"
-                            IsEnabled="{Binding CurrentPage.IsNextButtonEnabled}"
+                            IsEnabled="{Binding CurrentContent.IsNextButtonEnabled}"
                             Style="{StaticResource DefaultButtonStyle}"
                             Visibility="{Binding IsLastPage, Converter={StaticResource HideOnTrueConverter}}"
                             Command="{Binding NextPageCommand}"/>

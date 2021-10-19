@@ -8,7 +8,7 @@ namespace Common.UserInterface.Wizards
         bool IsActive(TContext context);
     }
 
-    public interface IWizardPage : IValidatable, INotifyPropertyChanged
+    public interface IWizardPage : IValidatable
     {
         string Title { get; }
         bool IsNextButtonEnabled { get; }
