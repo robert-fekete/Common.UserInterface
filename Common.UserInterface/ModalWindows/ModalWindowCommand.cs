@@ -124,10 +124,4 @@ namespace Common.UserInterface.ModalWindows
             new FrameworkPropertyMetadata(ButtonTypes.OkButton)
             );
     }
-
-    public enum ButtonTypes
-    {
-        OkButton,
-        OkCancelButtons
-    }
 }
