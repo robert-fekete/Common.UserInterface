@@ -1,0 +1,60 @@
+﻿<windows:MyWindow x:Class="Common.UserInterface.ModalWindows.ConfirmationModalWindow"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                  xmlns:theme="clr-namespace:Common.UserInterface.Themes"
+                  xmlns:windows="clr-namespace:Common.UserInterface.Windows"
+                  mc:Ignorable="d"
+                  WindowStyle="SingleBorderWindow" 
+                  ResizeMode="NoResize"
+                  SizeToContent="WidthAndHeight"
+                  WindowStartupLocation="CenterOwner"
+                  BorderThickness="2"
+                  KeyDown="OnWindowKeyDown"
+                  Style="{DynamicResource DefaultWindowStyle}"
+                  FocusManager.FocusedElement="{Binding ElementName=ContentPresenter}">
+    <windows:MyWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <theme:ThemeResourceDictionary/>
+                <ResourceDictionary Source="../ControlStyles/ButtonStyles.xaml"/>
+                <ResourceDictionary Source="../ControlStyles/LabelStyles.xaml"/>
+                <ResourceDictionary Source="../Windows/WindowStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <SolidColorBrush x:Key="WindowBackground" Color="{StaticResource BaseColor4}"/>
+            <SolidColorBrush x:Key="WindowBorder" Color="{StaticResource ThemeColor}"/>
+        </ResourceDictionary>
+    </windows:MyWindow.Resources>
+    <Border Background="{StaticResource WindowBackground}">
+
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="50"/>
+            </Grid.RowDefinitions>
+
+            <Label x:Name="Message"
+                   Style="{StaticResource DefaultLabelStyle}"/>
+
+            <StackPanel Orientation="Horizontal"
+                        Grid.Row="1"
+                        Margin="0, 20, 0, 0"
+                        HorizontalAlignment="Center">
+                <Button x:Name="ConfirmationButton" 
+                        Content="Ok"
+                        Width="130"
+                        Margin="10,0"
+                        Style="{StaticResource DefaultButtonStyle}"
+                        Click="OnConfirmationClick"/>
+                <Button x:Name="CancelButton" 
+                        Content="Cancel"
+                        Width="130"
+                        Margin="10,0"
+                        Style="{StaticResource DefaultButtonStyle}"
+                        Click="OnCancelClick"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</windows:MyWindow>
