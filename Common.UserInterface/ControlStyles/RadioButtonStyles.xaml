@@ -5,12 +5,14 @@
     <ResourceDictionary.MergedDictionaries>
         <themes:ThemeResourceDictionary />
         <ResourceDictionary Source="LabelStyles.xaml"/>
+        <ResourceDictionary Source="SymbolStyles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
     <SolidColorBrush x:Key="ReadonlyFontBrush" Color="{StaticResource ReadOnlyForegroundColor}"/>
     <SolidColorBrush x:Key="HighlightFontBrush" Color="{StaticResource HighlightForegroundColor}"/>
     <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BaseColor5}"/>
     <SolidColorBrush x:Key="HighlightBrush" Color="{StaticResource ThemeColor}"/>
+    <SolidColorBrush x:Key="ForegroundBrush" Color="{StaticResource ForegroundColor}"/>
 
     <Style x:Key="DefaultRadioButtonStyle" TargetType="{x:Type RadioButton}">
         <Setter Property="Height" Value="30" />
@@ -20,11 +22,18 @@
                 <ControlTemplate TargetType="{x:Type RadioButton}">
                     <BulletDecorator Background="Transparent">
                         <BulletDecorator.Bullet>
-                            <Ellipse x:Name="CheckMark"
+                            <Grid>
+                            <Ellipse x:Name="CheckMarkBullet"
                                      Margin="0, 0"
                                      Width="20"
                                      Height="20"
                                      Fill="{StaticResource BorderBrush}"/>
+                                <Path x:Name="CheckMark" 
+                                      Width="14"
+                                      Style="{StaticResource SuccessSymbol}"
+                                      Stroke="{StaticResource ForegroundBrush}"
+                                      Visibility="Collapsed"/>
+                            </Grid>
                         </BulletDecorator.Bullet>
                         <Label x:Name="Label" 
                                Content="{TemplateBinding Content}"
@@ -38,7 +47,8 @@
                             <Setter Property="Cursor" Value="Hand"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="CheckMark" Property="Fill" Value="{StaticResource HighlightBrush}"/>
+                            <Setter TargetName="CheckMarkBullet" Property="Fill" Value="{StaticResource HighlightBrush}"/>
+                            <Setter TargetName="CheckMark" Property="Visibility" Value="Visible"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
