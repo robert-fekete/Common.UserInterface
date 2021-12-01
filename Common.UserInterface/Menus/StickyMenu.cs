@@ -86,6 +86,24 @@ namespace Common.UserInterface.Menus
             CollectionChanged?.Invoke(this, new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Reset));
         }
 
+        public void Remove(MenuItem item)
+        {
+            var iter = menuItems.First;
+            
+            while (iter is not null)
+            {
+                if (iter.Value.Equals(item))
+                {
+                    menuItems.Remove(iter);
+
+                    CollectionChanged?.Invoke(this, new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Reset));
+
+                    return;
+                }
+                iter = iter.Next;
+            }
+        }
+
         private static bool IsItemBiggerThanIter(LinkedListNode<MenuItem> iter, MenuItem item)
         {
             return iter.Value.DisplayName.CompareTo(item.DisplayName) == -1;
