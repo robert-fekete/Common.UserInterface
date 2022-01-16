@@ -2,6 +2,6 @@
 
 namespace Common.UserInterface.Wizards
 {
-    public interface IWizardContext : IResettable
+    public interface IWizardContext : IAsyncResettable
     { }
 }

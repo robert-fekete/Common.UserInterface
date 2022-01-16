@@ -1,10 +1,11 @@
-﻿using System;
+﻿using Common.Primitives;
+using System;
 using System.ComponentModel;
 using System.Windows.Input;
 
 namespace Common.UserInterface.Wizards
 {
-    public interface IWizard
+    public interface IWizard : IAsyncResettable
     {
         ICommand NextPageCommand { get; }
         ICommand PreviousPageCommand { get; }
@@ -20,7 +21,5 @@ namespace Common.UserInterface.Wizards
         event Action? Cancelled;
         event Action? Finished;
         event PropertyChangedEventHandler? PropertyChanged;
-
-        void Reset();
     }
 }

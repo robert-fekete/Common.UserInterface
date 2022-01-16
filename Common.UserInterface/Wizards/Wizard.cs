@@ -10,7 +10,7 @@ using System.Windows.Input;
 
 namespace Common.UserInterface.Wizards
 {
-    public abstract class Wizard<TContext> : INotifyPropertyChanged, IResettable, IWizard where TContext : IWizardContext
+    public abstract class Wizard<TContext> : INotifyPropertyChanged, IWizard where TContext : IWizardContext
     {
         private readonly ILogger logger;
         protected readonly TContext context;
@@ -137,7 +137,7 @@ namespace Common.UserInterface.Wizards
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        public void Reset()
+        public async Task ResetAsync(CancellationToken cancellation)
         {
             ErrorText = null;
             currentIndex = 0;
@@ -146,7 +146,7 @@ namespace Common.UserInterface.Wizards
             FirePropertyChanged(nameof(IsLastPage));
             FirePropertyChanged(nameof(IsFirstPage));
             FirePropertyChanged(nameof(CurrentContent));
-            context.Reset();
+            await context.ResetAsync(cancellation);
             Navigation.Reset();
             Navigation.NextPage(CurrentPage.Title, currentIndex);
         }
