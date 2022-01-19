@@ -117,8 +117,11 @@ namespace Common.UserInterface.Wizards
             var result = await loadingDialog.ShowDialogAsync(task);
             await logger.LogInfoAsync($"New project wizard finished with result: {result.Status}", CancellationToken.None);
 
-            var dialog = new ExecutionResultModalWindow(Title, result);
-            dialog.ShowDialog();
+            if (result.Status != Status.Success)
+            {
+                var dialog = new ExecutionResultModalWindow(Title, result);
+                dialog.ShowDialog();
+            }
 
             Finished?.Invoke();
         }
