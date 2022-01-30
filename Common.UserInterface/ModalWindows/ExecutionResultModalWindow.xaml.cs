@@ -18,7 +18,11 @@ namespace Common.UserInterface.ModalWindows
             Text.Text = result.Message;
 
             Title = title;
-            Owner = Application.Current.MainWindow;
+
+            if (Application.Current.MainWindow != this)
+            {
+                Owner = Application.Current.MainWindow;
+            }
         }
 
         protected override void OnContentRendered(EventArgs e)
