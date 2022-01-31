@@ -1,11 +1,12 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.ComponentModel;
 using System.Linq;
 
 namespace Common.UserInterface.Menus
 {
-    public class StickyMenu : IEnumerable<MenuItem>, INotifyCollectionChanged
+    public class StickyMenu : IEnumerable<MenuItem>, INotifyCollectionChanged, INotifyPropertyChanged
     {
         private readonly LinkedList<MenuItem> menuItems = new LinkedList<MenuItem>();
         private readonly bool sorted;
@@ -30,10 +31,14 @@ namespace Common.UserInterface.Menus
             firstMenu = null;
             firstSuffix = prefixItems.Any() ? iterator!.Next : menuItems.First;
 
+            SelectedMenu = menuItems.First();
             this.sorted = sorted;
         }
 
         public event NotifyCollectionChangedEventHandler? CollectionChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        public MenuItem SelectedMenu { get; set; }
 
         public void Add(MenuItem item)
         {
@@ -101,6 +106,16 @@ namespace Common.UserInterface.Menus
                     return;
                 }
                 iter = iter.Next;
+            }
+        }
+
+        public void NavigateTo(string menu)
+        {
+            var menuItem = menuItems.FirstOrDefault(mi => mi.DisplayName == menu);
+            if (menuItem is not null)
+            {
+                SelectedMenu = menuItem;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedMenu)));
             }
         }
 
