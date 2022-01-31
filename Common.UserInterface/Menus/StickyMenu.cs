@@ -99,6 +99,10 @@ namespace Common.UserInterface.Menus
             {
                 if (iter.Value.Equals(item))
                 {
+                    if (iter == firstMenu)
+                    {
+                        firstMenu = iter.Next;
+                    }
                     menuItems.Remove(iter);
 
                     CollectionChanged?.Invoke(this, new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Reset));
