@@ -12,7 +12,10 @@ namespace Common.UserInterface.ModalWindows
         {
             InitializeComponent();
 
-            Owner = Application.Current.MainWindow;
+            if (Application.Current.MainWindow != this)
+            {
+                Owner = Application.Current.MainWindow;
+            }
 
             Header.Content = header;
 
