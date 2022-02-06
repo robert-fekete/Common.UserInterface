@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 namespace Common.UserInterface.Async
 {
     // Source: https://docs.microsoft.com/en-us/archive/msdn-magazine/2014/march/async-programming-patterns-for-asynchronous-mvvm-applications-data-binding
+    [Obsolete]
     public sealed class NotifyTaskCompletion : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;

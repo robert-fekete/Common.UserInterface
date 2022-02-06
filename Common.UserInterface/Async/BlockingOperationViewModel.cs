@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 
 namespace Common.UserInterface.Async
 {
+    [Obsolete]
     public class BlockingOperationViewModel : INotifyPropertyChanged
     {
         private readonly ILogger logger;

@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
@@ -6,6 +7,7 @@ namespace Common.UserInterface.TabView
 {
     public class TabViewDependencyProperties
     {
+        [Obsolete("It should work even without the template selector, just load the templates into the same .xaml where the tab view is defined")]
         #region Content Template Selector
         public static readonly DependencyProperty ContentTemplateSelectorProperty =
                     DependencyProperty.RegisterAttached("ContentTemplateSelector", typeof(DataTemplateSelector),
