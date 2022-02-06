@@ -60,12 +60,25 @@ namespace Common.UserInterface.Utils
             try
             {
                 // Only one of these is not null
-                action?.Invoke(parameter);
-                await (asyncAction?.Invoke(parameter) ?? Task.CompletedTask);
+                if (action is not null)
+                {
+                    action.Invoke(parameter);
+                }
+                else if (asyncAction is not null)
+                {
+                    await asyncAction.Invoke(parameter);
+                }
+                else
+                {
+                    throw new InvalidOperationException("Both sync and async Actions are null");
+                }
             }
             catch (Exception ex)
             {
-                await (logger?.LogErrorAsync("Async execution of the command failed.", ex, CancellationToken.None) ?? Task.CompletedTask);
+                if (logger is not null)
+                {
+                    await logger.LogErrorAsync("Async execution of the command failed.", ex, CancellationToken.None);
+                }
             }
         }
 
