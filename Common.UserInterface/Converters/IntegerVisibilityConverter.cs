@@ -17,10 +17,9 @@ namespace Common.UserInterface.Converters
         
         public object Convert(object input, Type targetType, object parameter, CultureInfo culture)
         {
-            var value = input as int?;
-            if (!value.HasValue)
+            if (input is not int value)
             {
-                return FalseVisibility;
+                return DependencyProperty.UnsetValue;
             }
 
             var result = false;

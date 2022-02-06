@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using System.Windows;
 using System.Windows.Data;
 using System.Windows.Media;
 
@@ -16,10 +17,9 @@ namespace Common.UserInterface.Converters
 
         public object? Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            var entry = value as string;
-            if (entry == null)
+            if (value is not string entry)
             {
-                return InfoBrush;
+                return DependencyProperty.UnsetValue;
             }
 
             if (entry.Contains("Debug"))

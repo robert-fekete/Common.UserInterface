@@ -15,7 +15,10 @@ namespace Common.UserInterface.Converters
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            var isTrue = (bool)value;
+            if (value is not bool isTrue)
+            {
+                return DependencyProperty.UnsetValue;
+            }
 
             if (isTrue == ShowMarginValue)
             {

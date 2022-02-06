@@ -12,8 +12,7 @@ namespace Common.UserInterface.Converters
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            var isNull = value is null;
-            if (isNull)
+            if (value is null)
             {
                 return NullVisibility;
             }
