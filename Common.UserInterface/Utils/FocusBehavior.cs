@@ -3,6 +3,9 @@ using System.Windows.Input;
 
 namespace Common.UserInterface.Utils
 {
+    /// <summary>
+    /// Helps put focus on a UI Element using bindings
+    /// </summary>
     public static class FocusBehavior
     {
         public static bool GetIsFocused(DependencyObject obj)

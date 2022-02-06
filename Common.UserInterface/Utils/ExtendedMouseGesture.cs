@@ -2,6 +2,17 @@
 
 namespace Common.UserInterface.Utils
 {
+    /// <summary>
+    /// This gesture is useful in MouseBinding to specify e.g. Back button (XButton1)
+    /// </summary>
+    /// <example>
+    /// <MouseBinding Command="{Binding BackToHistoryCommand}">
+    ///     <MouseBinding.Gesture>
+    ///         <!--Mouse back button-->
+    ///         <utils:ExtendedMouseGesture Gesture = "XButton1" />
+    ///     </ MouseBinding.Gesture >
+    /// </ MouseBinding >
+    /// </example>
     public class ExtendedMouseGesture : MouseGesture
     {
         public string? Gesture { get; set; }
