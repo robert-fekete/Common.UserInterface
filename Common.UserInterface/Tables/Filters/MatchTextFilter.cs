@@ -2,7 +2,7 @@
 
 namespace Common.UserInterface.Tables.Filters
 {
-    internal class MatchTextFilter<T> : IFilter<T>
+    public class MatchTextFilter<T> : IFilter<T>
     {
         private readonly Func<T, string> selector;
 
