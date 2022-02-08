@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Data;
 using System.Windows.Media;
 
-namespace Common.UserInterface.Converters
+namespace Common.UserInterface.Log
 {
     internal class LogEntryForegroundColorConverter : IValueConverter
     {

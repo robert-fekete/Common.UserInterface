@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
 
-namespace Common.UserInterface.Converters
+namespace Common.UserInterface.Menus
 {
     internal class BooleanToThicknessConverter : IValueConverter
     {
