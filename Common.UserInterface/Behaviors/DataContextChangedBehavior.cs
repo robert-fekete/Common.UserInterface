@@ -1,19 +1,22 @@
-﻿using Microsoft.Xaml.Behaviors;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Input;
 
 namespace Common.UserInterface.Behaviors
 {
-    public class DataContextChangedBehavior : Behavior<FrameworkElement>
+    public static class DataContextChangedBehavior
     {
-        public ICommand? Command
+        public static ICommand GetCommand(DependencyObject obj)
         {
-            get { return (ICommand)GetValue(CommandProperty); }
-            set { SetValue(CommandProperty, value); }
+            return (ICommand)obj.GetValue(CommandProperty);
+        }
+
+        public static void SetCommand(DependencyObject obj, ICommand value)
+        {
+            obj.SetValue(CommandProperty, value);
         }
 
         public static readonly DependencyProperty CommandProperty =
-            DependencyProperty.Register(nameof(Command), typeof(ICommand), typeof(DataContextChangedBehavior), new PropertyMetadata(OnCommandChanged));
+            DependencyProperty.RegisterAttached("Command", typeof(ICommand), typeof(DataContextChangedBehavior), new PropertyMetadata(OnCommandChanged));
 
         private static void OnCommandChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
