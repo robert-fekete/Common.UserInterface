@@ -112,7 +112,7 @@ namespace Common.UserInterface.Wizards
 
         private async Task Finish(object arg)
         {
-            var loadingDialog = new LoadingWindow("Executing wizard action");
+            var loadingDialog = new LoadingModalWindow("Executing wizard action");
             var task = ExecuteFinish(context);
             var result = await loadingDialog.ShowDialogAsync(task);
             await logger.LogInfoAsync($"New project wizard finished with result: {result.Status}", CancellationToken.None);

@@ -6,9 +6,9 @@ namespace Common.UserInterface.ModalWindows
     /// <summary>
     /// Interaction logic for EditWindow.xaml
     /// </summary>
-    public partial class LoadingWindow : Window
+    public partial class LoadingModalWindow : Window
     {
-        public LoadingWindow(string header)
+        public LoadingModalWindow(string header)
         {
             InitializeComponent();
 
