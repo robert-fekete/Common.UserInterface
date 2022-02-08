@@ -25,17 +25,18 @@ namespace Common.UserInterface.ModalWindows
 
         private void ApplyButtonType(ButtonTypes buttonType)
         {
-            if (buttonType == ButtonTypes.OkButton)
+            if (buttonType.HasFlag(ButtonTypes.OkButton))
             {
-                CancelButton.Visibility = Visibility.Collapsed;
+                ConfirmationButton.Visibility = Visibility.Visible;
             }
-            else if (buttonType == ButtonTypes.OkCancelButtons)
+            if (buttonType.HasFlag(ButtonTypes.CancelButton))
             {
-                // No op
+                CancelButton.Visibility = Visibility.Visible;
             }
-            else
+
+            if (buttonType != ButtonTypes.None)
             {
-                throw new InvalidOperationException($"Button type {buttonType} is not supported in {nameof(ConfirmationModalWindow)}.");
+                ButtonContainer.Visibility = Visibility.Visible;
             }
         }
 

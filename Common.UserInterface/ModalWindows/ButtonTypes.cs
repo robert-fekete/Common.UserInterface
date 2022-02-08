@@ -1,8 +1,13 @@
-﻿namespace Common.UserInterface.ModalWindows
+﻿using System;
+
+namespace Common.UserInterface.ModalWindows
 {
+    [Flags]
     public enum ButtonTypes
     {
-        OkButton,
-        OkCancelButtons
+        None = 0,
+        OkButton = 1,
+        CancelButton = 2,
+        OkCancelButtons = OkButton | CancelButton,
     }
 }

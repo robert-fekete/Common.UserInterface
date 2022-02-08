@@ -29,32 +29,32 @@
     </windows:MyWindow.Resources>
     <Border Background="{StaticResource WindowBackground}">
 
-        <Grid Margin="20">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="50"/>
-            </Grid.RowDefinitions>
+        <StackPanel Margin="20"
+                    Orientation="Vertical">
 
             <Label x:Name="Message"
                    Style="{StaticResource DefaultLabelStyle}"/>
 
-            <StackPanel Orientation="Horizontal"
-                        Grid.Row="1"
+            <StackPanel x:Name="ButtonContainer" 
+                        Orientation="Horizontal"
                         Margin="0, 20, 0, 0"
+                        Visibility="Collapsed"
                         HorizontalAlignment="Center">
                 <Button x:Name="ConfirmationButton" 
                         Content="Ok"
                         Width="130"
                         Margin="10,0"
                         Style="{StaticResource DefaultButtonStyle}"
+                        Visibility="Collapsed"
                         Click="OnConfirmationClick"/>
                 <Button x:Name="CancelButton" 
                         Content="Cancel"
                         Width="130"
                         Margin="10,0"
                         Style="{StaticResource DefaultButtonStyle}"
+                        Visibility="Collapsed"
                         Click="OnCancelClick"/>
             </StackPanel>
-        </Grid>
+        </StackPanel>
     </Border>
 </windows:MyWindow>
