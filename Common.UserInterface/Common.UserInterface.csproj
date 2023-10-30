@@ -8,7 +8,7 @@
 
   <PropertyGroup>
     <Nullable>enable</Nullable>
-    <Version>3.1.1</Version>
+    <Version>4.0.0</Version>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <Authors>robert-fekete</Authors>
     <Description>A common package for UI</Description>
@@ -18,7 +18,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="RF.Common.Primitives" Version="2.0.1" />
+    <PackageReference Include="RF.Common.Primitives" Version="3.0.0" />
   </ItemGroup>
 
   <ItemGroup>
