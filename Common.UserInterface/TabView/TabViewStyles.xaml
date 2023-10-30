@@ -81,9 +81,11 @@
                               VerticalAlignment="Stretch"
                               Background="{TemplateBinding Background}">
                             <ContentControl Content="{Binding SelectedItem.Data, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-                                            ContentTemplateSelector="{Binding Path=(local:TabViewDependencyProperties.ContentTemplateSelector), 
-                                                                        RelativeSource={RelativeSource Mode=TemplatedParent}}"
                                             Margin="10">
+                            <!-- Following was removed from the ContentControl, re-add if needed:
+                                    ContentTemplateSelector="{Binding Path=(local:TabViewDependencyProperties.ContentTemplateSelector), 
+                                                             RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                            -->
                             </ContentControl>
                         </Grid>
                     </Grid>
