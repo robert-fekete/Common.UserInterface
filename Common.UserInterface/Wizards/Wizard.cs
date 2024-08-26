@@ -40,7 +40,7 @@ namespace Common.UserInterface.Wizards
         public ICommand FinishCommand { get; }
         public ICommand CancelCommand { get; }
         public Navigation<int> Navigation { get; }
-        public double Height { get; set; } = 200;
+        public double MinHeight { get; set; } = 200;
         public double Width { get; set; } = 600;
         protected abstract string Title { get; }
 

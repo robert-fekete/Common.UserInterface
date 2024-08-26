@@ -12,7 +12,7 @@ namespace Common.UserInterface.Wizards
         ICommand FinishCommand { get; }
         ICommand CancelCommand { get; }
         object CurrentContent { get; }
-        double Height { get; }
+        double MinHeight { get; }
         double Width { get; }
         string? ErrorText { get; }
         bool IsFirstPage { get; }
