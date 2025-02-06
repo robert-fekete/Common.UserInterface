@@ -18,7 +18,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="RF.Common.Primitives" Version="3.0.0" />
+    <PackageReference Include="RF.Common.Primitives" Version="3.3.0" />
   </ItemGroup>
 
   <ItemGroup>
