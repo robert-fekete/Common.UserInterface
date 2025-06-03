@@ -43,6 +43,7 @@
                          VerticalAlignment="Stretch"
                          HorizontalAlignment="Stretch"
                          IsReadOnly="True"
+                         Focusable="False"
                          TextChanged="InternalTextBox_TextChanged"
                          Margin="0"/>
                 <Button Grid.Column="1"
